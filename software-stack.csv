@@ -1,0 +1,32 @@
+Phase,Tool,Owner,Status,Cost,Purpose,Notes
+Mission design,GMAT,,Not started,Free,"Orbit design, eclipse times, ground station passes",
+Mission design,Python + Skyfield/Orekit,,Not started,Free,Quick orbit and access calculations,
+Mission design,STK,,Not started,Check license,Coverage and access analysis,Ansys owns STK; confirm the academic license covers it
+Mission design,NASA DAS,,Not started,Free,Orbital debris / deorbit compliance,Needed for the FCC deorbit showing
+Systems engineering,GitHub,,Not started,Free,"Version control, issues, project boards",
+Systems engineering,Capella,,Not started,Free,MBSE modeling,Optional
+Systems engineering,Budget spreadsheets,,Not started,Free,"Mass, power, and link budgets",
+Systems engineering,Overleaf,,Not started,Free,Design reviews and documentation,
+Mechanical,Onshape / Fusion 360,,Not started,Free,CAD,Free for education
+Mechanical,SolidWorks,,Not started,School license,CAD (alternative),Use if UNF licenses it
+Mechanical,Ansys Mechanical,,Not started,Ansys,"Modal, random vibration, quasi-static launch loads",Launch providers expect credible vibe analysis
+Mechanical,CalculiX,,Not started,Free,FEA fallback,
+Thermal,Ansys Mechanical / Icepak,,Not started,Ansys,Component and board-level thermal,
+Thermal,Python lumped-node model,,Not started,Free,"Orbital heat loads (sun, albedo, Earth IR)",Feed eclipse data from GMAT
+Electrical,KiCad,,Not started,Free,Schematics and PCB layout,
+Electrical,LTspice / ngspice,,Not started,Free,"Circuit simulation, esp. power system",
+RF / comms,4nec2,,Not started,Free,Wire or tape-measure deployable antennas,
+RF / comms,Ansys HFSS,,Not started,Ansys,Patch or complex antennas,
+RF / comms,Link budget (Python/spreadsheet),,Not started,Free,Link margin analysis,
+ADCS / GNC,Basilisk,,Not started,Free,Attitude dynamics and control simulation,CU Boulder
+ADCS / GNC,NASA 42,,Not started,Free,Attitude simulation (alternative),
+ADCS / GNC,MATLAB/Simulink,,Not started,School license,Control design,Python works if no license
+Flight software,F Prime,,Not started,Free,Flight software framework,JPL; usually easier for student teams
+Flight software,NASA cFS,,Not started,Free,Flight software framework (alternative),
+Flight software,FreeRTOS / Zephyr,,Not started,Free,RTOS,
+Flight software,ARM GCC + VS Code,,Not started,Free,Toolchain and IDE,
+Flight software,GitHub Actions,,Not started,Free,Automated builds and tests,
+Ground segment,SatNOGS,,Not started,Free,Global open ground station network,
+Ground segment,GNU Radio + SDR,,Not started,Free,Your own ground station,
+Ground segment,Gpredict,,Not started,Free,Pass tracking,
+Ground segment,YAMCS / Open MCT,,Not started,Free,Mission control and telemetry displays,
