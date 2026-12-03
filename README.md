@@ -8,6 +8,10 @@ Student CubeSat project.
 
 The live, editable version is the [CubeSat Software Stack sheet](https://claude.ai/artifact/9wvecHn5bqGYvgFxUoHjWH). This CSV is a snapshot of it taken on 2026-12-02.
 
+## Project tracker
+
+The live [Klapaucius V1 Project Tracker](https://claude.ai/artifact/R267hCXntkgy2kePJooYAJ) is the team's working workbook: dashboard, mission and ConOps, requirements, subsystems, parts and costs with purchase links, mass / power / energy / data / cost budgets, torquer and Helmholtz cage calculators, interfaces with an N² diagram, risks, schedule, team, software stack, and resources. The CSV files in this repo are snapshots.
+
 ## How we work
 
 [`docs/SE-PLAYBOOK.md`](docs/SE-PLAYBOOK.md) is the team's one-page systems engineering process: phases and reviews, what gets frozen when, change control, core documents, and which handbook sections to read.
