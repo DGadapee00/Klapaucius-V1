@@ -1,0 +1,14 @@
+{% extends "core/base.html" %}
+{% block title %}{% if obj %}Edit {{ obj.code }}{% else %}Add {{ spec.label|lower }}{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if obj %}Edit {{ spec.label|lower }} {{ obj.code }}{% else %}Add {{ spec.label|lower }}{% endif %}</h1>
+{% if obj and obj.is_frozen %}<p class="note">This item is frozen. Controlled fields need an Approved change request{% if cr %} (editing under {{ cr }}){% endif %}, and every edit needs a reason.</p>{% endif %}
+{% include "core/partials/errors.html" %}
+<form method="post" class="full">
+  {% csrf_token %}
+  {% if cr %}<input type="hidden" name="cr" value="{{ cr }}">{% endif %}
+  {% for f in form %}{% if f.name != "reason" %}<label class="field"><span>{{ f.label }}</span>{{ f }}{% if f.help_text %}<small>{{ f.help_text }}</small>{% endif %}</label>{% endif %}{% endfor %}
+  <label class="field reason"><span>Reason for this change</span>{{ form.reason }}</label>
+  <div class="actions"><button type="submit">Save</button> <a href="{% if obj %}/{{ spec.slug }}/{{ obj.pk }}/{% else %}/{{ spec.slug }}/{% endif %}">Cancel</a></div>
+</form>
+{% endblock %}

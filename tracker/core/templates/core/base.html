@@ -1,0 +1,42 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tracker{% endblock %} · Klapaucius V1</title>
+  <link rel="stylesheet" href="{% static 'core/app.css' %}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Klapaucius V1</a>
+  <nav class="main">
+    <a href="/">Dashboard</a>
+    <a href="/requirements/">Requirements</a>
+    <a href="/parts/">Parts</a>
+    <a href="/interfaces/">Interfaces</a>
+    <a href="/risks/">Risks</a>
+    <a href="/budgets/">Budgets</a>
+    <a href="/calculators/">Calculators</a>
+    <a href="/schedule/">Schedule</a>
+    <a href="/mission/">Mission</a>
+    <a href="/team/">Team</a>
+    <a href="/software/">Software</a>
+    <a href="/resources/">Resources</a>
+    <a href="/review/" class="{% if open_flag_count %}has-flags{% endif %}">Needs review{% if open_flag_count %} <span class="badge">{{ open_flag_count }}</span>{% endif %}</a>
+    <a href="/cr/">Change requests</a>
+    <a href="/log/">Change log</a>
+  </nav>
+  <form class="operator" method="post" action="/operator/">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <label>Working as <input name="name" value="{{ operator }}" list="role-names" size="14"></label>
+    <datalist id="role-names">{% for r in role_names %}<option value="{{ r }}">{% endfor %}</datalist>
+  </form>
+</header>
+<main>
+  {% if messages %}<ul class="messages">{% for msg in messages %}<li class="{{ msg.tags }}">{{ msg }}</li>{% endfor %}</ul>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<script src="{% static 'core/app.js' %}"></script>
+</body>
+</html>

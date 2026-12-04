@@ -1,0 +1,15 @@
+<tr class="row-form">
+  <td colspan="{{ colspan }}">
+    <form method="post" action="/{{ spec.slug }}/{{ obj.pk }}/edit/?row=1{% if cr %}&cr={{ cr }}{% endif %}" class="quick">
+      {% csrf_token %}
+      <div class="qf-head"><strong>{{ obj.code }}</strong>{% if obj.is_frozen %} <span class="tag frozen">frozen</span>{% endif %}
+        <a href="/{{ spec.slug }}/{{ obj.pk }}/edit/{% if cr %}?cr={{ cr }}{% endif %}">all fields</a></div>
+      <div class="qf-grid">
+        {% for f in row_fields %}<label class="qf"><span>{{ f.label }}</span>{{ f }}</label>{% endfor %}
+        <label class="qf reason"><span>Reason{% if obj.is_frozen %} (required){% endif %}</span>{{ form.reason }}</label>
+      </div>
+      <div class="qf-actions"><button type="submit">Save</button> <button type="button" class="cancel secondary">Cancel</button></div>
+      {% include "core/partials/errors.html" %}
+    </form>
+  </td>
+</tr>

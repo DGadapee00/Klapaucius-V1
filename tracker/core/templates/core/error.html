@@ -1,0 +1,10 @@
+{% extends "core/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<div class="errors">
+  {% for msg in messages_list %}<p>{{ msg }}</p>{% endfor %}
+  {% if frozen_ref %}<p><a class="button small" href="/cr/new/?ref={{ frozen_ref }}">Start a change request for {{ frozen_ref }}</a></p>{% endif %}
+</div>
+<p><a href="{{ back_url }}">Back</a></p>
+{% endblock %}

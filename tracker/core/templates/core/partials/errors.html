@@ -1,0 +1,7 @@
+{% if form.errors %}
+<div class="errors">
+  {% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}
+  {% for f in form %}{% for e in f.errors %}<p><strong>{{ f.label }}:</strong> {{ e }}</p>{% endfor %}{% endfor %}
+  {% if frozen_ref %}<p><a class="button small" href="/cr/new/?ref={{ frozen_ref }}">Start a change request for {{ frozen_ref }}</a></p>{% endif %}
+</div>
+{% endif %}

@@ -1,0 +1,81 @@
+{% extends "core/base.html" %}
+{% block title %}{{ obj.code }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1><a class="crumb" href="/{{ spec.slug }}/">{{ spec.plural }}</a> / {{ obj.code }}
+    {% if obj.deleted %}<span class="tag deleted">deleted</span>{% endif %}
+    {% if obj.is_frozen %}<span class="tag frozen">frozen</span>{% endif %}</h1>
+  {% if not obj.deleted %}<a class="button" href="/{{ spec.slug }}/{{ obj.pk }}/edit/">Edit</a>{% endif %}
+  {% block extra_actions %}{% if spec.kind == "interface" and obj.status == "Open" %}<a class="button secondary" href="/interfaces/{{ obj.pk }}/agree/">Agree with both owners</a>{% endif %}{% endblock %}
+</div>
+
+{% if flags %}
+<section class="panel flags">
+  <h2>Needs review</h2>
+  <ul>{% for f in flags %}{% if f.is_open %}
+    <li><span class="flag-dot">●</span> {{ f.message }} <span class="muted">from {{ f.source_ref }} · {{ f.created|date:"Y-m-d H:i" }}</span>
+      <form method="post" action="/review/{{ f.pk }}/clear/" class="inline">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><input name="note" placeholder="Note (optional)"> <button class="small">Clear</button></form></li>
+  {% endif %}{% endfor %}</ul>
+</section>
+{% endif %}
+{% if warnings %}<section class="panel warn"><h2>Writing checks</h2><ul>{% for w in warnings %}<li>{{ obj.code }} {{ w }}</li>{% endfor %}</ul></section>{% endif %}
+
+<div class="two-col">
+<section class="panel">
+  <h2>Fields</h2>
+  <table class="fields">{% for label, html, css in fields %}<tr><th>{{ label }}</th><td class="{{ css }}">{{ html }}</td></tr>{% endfor %}</table>
+</section>
+
+<section class="panel">
+  <h2>Links</h2>
+  <h3>Upstream <small>(what this comes from)</small></h3>
+  <ul class="links">{% for l in links.upstream %}<li><span class="kind">{{ l.view.kind }}</span> {% if l.url %}<a href="{{ l.url }}">{{ l.view.other_ref }}</a>{% else %}{{ l.view.other_ref }}{% endif %}
+    {% if l.view.stored %}<form method="post" action="/links/{{ l.view.link_id }}/remove/" class="inline">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button class="small secondary" title="Remove link">×</button></form>{% endif %}</li>{% empty %}<li class="muted">None</li>{% endfor %}</ul>
+  <h3>Downstream <small>(what depends on this)</small></h3>
+  <ul class="links">{% for l in links.downstream %}<li><span class="kind">{{ l.view.kind }}</span> {% if l.url %}<a href="{{ l.url }}">{{ l.view.other_ref }}</a>{% else %}{{ l.view.other_ref }}{% endif %}
+    {% if l.view.stored %}<form method="post" action="/links/{{ l.view.link_id }}/remove/" class="inline">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button class="small secondary" title="Remove link">×</button></form>{% endif %}</li>{% empty %}<li class="muted">None</li>{% endfor %}</ul>
+  {% if not obj.deleted %}
+  <form method="post" action="/{{ spec.slug }}/{{ obj.pk }}/links/" class="link-add">
+    {% csrf_token %}
+    <select name="direction"><option value="upstream">{{ obj.code }} →</option><option value="downstream">→ {{ obj.code }}</option></select>
+    <select name="kind">{% for k in link_kinds %}<option>{{ k }}</option>{% endfor %}</select>
+    <input name="other" list="all-refs" placeholder="e.g. requirement:EPS-1" required>
+    <datalist id="all-refs">{% for r in all_refs %}<option value="{{ r }}">{% endfor %}</datalist>
+    <input name="reason" placeholder="Reason">
+    <button class="small">Add link</button>
+  </form>
+  {% endif %}
+  {% if evidence is not None %}
+  <h3>Evidence</h3>
+  <ul>{% for e in evidence %}<li>{% if e.url %}<a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %} <span class="muted">{{ e.added }}</span></li>{% empty %}<li class="muted">None yet</li>{% endfor %}</ul>
+  <form method="post" action="/{{ spec.slug }}/{{ obj.pk }}/evidence/" class="link-add">{% csrf_token %}
+    <input name="title" placeholder="Test report title" required> <input name="url" placeholder="https://…"> <button class="small">Add evidence</button></form>
+  {% endif %}
+</section>
+</div>
+
+{% for b, diff in baselines %}
+<section class="panel"><h2>Against the {{ b.review }} baseline <small>({{ b.created|date:"Y-m-d" }})</small></h2>
+  {% if diff %}<table class="fields">{% for name, pair in diff.items %}<tr><th>{{ name }}</th><td>{{ pair.0 }} → {{ pair.1 }}</td></tr>{% endfor %}</table>{% else %}<p class="muted">Unchanged since the baseline.</p>{% endif %}
+</section>
+{% endfor %}
+
+<section class="panel">
+  <h2>History</h2>
+  <table class="history">
+    <thead><tr><th>When</th><th>Who</th><th>What</th><th>Changes</th><th>Reason</th><th>CR</th></tr></thead>
+    <tbody>{% for e in history %}<tr><td class="nowrap">{{ e.timestamp|date:"Y-m-d H:i" }}</td><td>{{ e.operator }}</td><td>{{ e.action }}</td>
+      <td class="changes">{% for name, pair in e.changes.items %}<div><b>{{ name }}</b>: {% if pair.0 is not None %}{{ pair.0 }} → {% endif %}{{ pair.1 }}</div>{% endfor %}</td>
+      <td>{{ e.reason }}</td><td>{% if e.change_request %}<a href="/cr/{{ e.change_request.code }}/">{{ e.change_request.code }}</a>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="6" class="muted">No history.</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+
+{% if not obj.deleted %}
+<section class="panel danger">
+  <form method="post" action="/{{ spec.slug }}/{{ obj.pk }}/delete/" onsubmit="return confirm('Delete {{ obj.code }}? Its ID stays reserved.');">
+    {% csrf_token %}<input name="reason" placeholder="Reason for deleting"> <button class="danger small">Delete {{ obj.code }}</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

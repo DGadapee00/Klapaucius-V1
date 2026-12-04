@@ -1,0 +1,4 @@
+<tr class="item-row{% if row.frozen %} frozen{% endif %}" data-edit-url="{{ row.edit_url }}">
+  <td class="lock-col">{% if row.frozen %}<span title="Frozen: controlled fields need a change request">🔒</span>{% endif %}{% if row.flags %}<span class="flag-dot" title="{{ row.flags }} open needs-review flag(s)">●</span>{% endif %}</td>
+  {% for html, css in row.cells %}<td class="{{ css }}{% if forloop.first %} id-cell{% endif %}">{% if forloop.first %}<a href="{{ row.detail_url }}">{{ html }}</a>{% else %}{{ html }}{% endif %}</td>{% endfor %}
+</tr>
