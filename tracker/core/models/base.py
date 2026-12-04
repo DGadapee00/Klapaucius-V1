@@ -114,6 +114,10 @@ class TrackedModel(models.Model):
                     f"{self.ref} would be added after its baseline was frozen; "
                     "it needs an Approved change request that lists it."))
             return
+        if category_frozen(type(self), self) and not category_frozen(type(self), old) and not edit_allowed(self):
+            raise FrozenError(self.ref, [f for f in diff if f not in ("notes",)] or ["category"], message=(
+                f"This change moves {self.ref} into a category frozen at its review; "
+                "it needs an Approved change request that lists it."))
         if not old.is_frozen():
             return
         touched = [f for f in diff if f in old.controlled_fields()]

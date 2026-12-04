@@ -8,7 +8,7 @@
   <thead><tr><th>Item</th><th>Issue</th><th>Severity</th><th>Waiver reason</th></tr></thead>
   <tbody>{% for r in rows %}<tr{% if r.missing %} class="error-row"{% endif %}><td class="nowrap">{% if r.url %}<a href="{{ r.url }}">{{ r.b.ref }}</a>{% else %}{{ r.b.ref }}{% endif %}</td>
     <td>{{ r.b.message }}</td><td>{{ r.b.severity }}</td>
-    <td><input name="waiver:{{ r.b.key }}" value="{{ r.waiver }}" size="40"{% if r.missing %} class="invalid"{% endif %}></td></tr>
+    <td>{% if r.b.waivable %}<input name="waiver:{{ r.b.key }}" value="{{ r.waiver }}" size="40"{% if r.missing %} class="invalid"{% endif %}>{% else %}<strong>Must be fixed</strong> — can't be waived{% endif %}</td></tr>
   {% empty %}<tr><td colspan="4" class="muted">Nothing blocking: ready to freeze.</td></tr>{% endfor %}</tbody>
 </table>
 <p><button onclick="return confirm('Freeze {{ review }}? Frozen items then change only through change requests.');">Freeze for {{ review }}</button></p>

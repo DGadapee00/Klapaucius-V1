@@ -32,6 +32,20 @@ class Role(TrackedModel):
     class Meta:
         ordering = ["id"]
 
+    def check_dependents(self):
+        from .control import ChangeRequest
+
+        q = models.Q
+        users = (
+            [f"subsystem {s.name}" for s in Subsystem.objects.filter(lead=self)]
+            + [r.code for r in Requirement.objects.filter(q(owner=self) | q(verification_lead=self))]
+            + [r.code for r in Risk.objects.filter(owner=self)]
+            + [i.code for i in Interface.objects.filter(q(owner_from=self) | q(owner_to=self))]
+            + [cr.code for cr in ChangeRequest.objects.filter(state="Submitted") if self.name in cr.required_roles]
+        )
+        if users:
+            raise ValidationError(f"Can't delete {self.name}: still used by {', '.join(users)}")
+
 
 class Subsystem(TrackedModel):
     KIND, CODE_FIELD = "subsystem", "name"
@@ -65,6 +79,7 @@ class Subsystem(TrackedModel):
             + [i.code for i in Interface.objects.filter(models.Q(from_subsystem=self) | models.Q(to_subsystem=self))]
             + [r.code for r in self.risk_set.filter(deleted=False)]
             + [pl.component for pl in PowerLoad.objects.filter(subsystem=self)]
+            + [r.code for r in Requirement.objects.all() if r.subsystem_name() == self.name]
         )
         if users:
             raise ValidationError(f"Can't delete {self.name}: used by {', '.join(users)}")

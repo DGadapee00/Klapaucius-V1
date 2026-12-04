@@ -248,7 +248,11 @@ def gate(request, review):
             unwaived = {b.key for b in exc.blockers}
             status = 400
             messages.error(request, f"{len(unwaived)} item(s) are neither resolved nor waived. "
-                                    "Fix them, or give a waiver reason for each.")
+                                    "Fix them, or give a waiver reason for each one that can be waived.")
+        except ValidationError as exc:
+            status = 400
+            for msg in exc.messages:
+                messages.error(request, f"The freeze was undone: {msg}")
         else:
             messages.success(request, f"Froze {review} and recorded its baseline.")
             return redirect("/schedule/")

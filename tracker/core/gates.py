@@ -1,6 +1,8 @@
 """Review gates: check what a review would freeze, then freeze it and record a baseline."""
+import copy
 from dataclasses import dataclass
 
+from django.core.exceptions import ValidationError
 from django.db import transaction
 
 from . import models as m
@@ -18,6 +20,7 @@ class Blocker:
     ref: str
     message: str
     severity: str  # "blocker" or "warning"
+    waivable: bool = True  # False: the freeze itself can't proceed until it is fixed
 
 
 class GateBlocked(Exception):
@@ -38,8 +41,21 @@ def items_frozen_by(review):
     raise ValueError(f"{review} has nothing to freeze in the app; mark its milestone Done instead.")
 
 
-def _b(ref, message, severity):
-    return Blocker(f"{ref}|{message}", ref, message, severity)
+def _b(ref, message, severity, waivable=True):
+    return Blocker(f"{ref}|{message}", ref, message, severity, waivable)
+
+
+def _would_fail_freeze(item, review):
+    """Validation errors the item would raise once frozen (e.g. leaving Draft without a method)."""
+    probe = copy.copy(item)
+    if isinstance(probe, m.Requirement) and probe.status == "Draft":
+        probe.status = "Frozen"
+    try:
+        probe.full_clean(validate_unique=False, validate_constraints=False)
+    except ValidationError as exc:
+        return [(field, msg) for field, msgs in exc.message_dict.items() for msg in msgs
+                if field != "verification_method"]
+    return []
 
 
 def gate_check(review):
@@ -50,7 +66,8 @@ def gate_check(review):
             if not parent_codes(item):
                 found.append(_b(ref, "has no parent", "blocker"))
             if not item.verification_method:
-                found.append(_b(ref, "has no verification method", "blocker"))
+                found.append(_b(ref, "has no verification method (must be fixed: a requirement can't leave "
+                                     "Draft without one)", "blocker", waivable=False))
         if isinstance(item, m.Requirement):
             found += [_b(ref, w, "warning") for w in requirement_warnings(item)]
         if isinstance(item, m.Interface):
@@ -60,6 +77,9 @@ def gate_check(review):
                 found.append(_b(ref, "is missing an owner", "blocker"))
             if not item.icd_link:
                 found.append(_b(ref, "has no ICD link", "warning"))
+        for field, msg in _would_fail_freeze(item, review):
+            label = "" if field == "__all__" else f"{field}: "
+            found.append(_b(ref, f"fails validation — {label}{msg} (must be fixed)", "blocker", waivable=False))
         flags = open_flags(ref).count()
         if flags:
             found.append(_b(ref, f"has {flags} open needs-review flag(s)", "blocker"))
@@ -86,7 +106,7 @@ def freeze(review, waivers):
         raise ValueError(f"{review} has nothing to freeze in the app; mark its milestone Done instead.")
     if m.Baseline.objects.filter(review=review).exists():
         raise ValueError(f"{review} is already frozen.")
-    unwaived = [b for b in gate_check(review) if not (waivers.get(b.key) or "").strip()]
+    unwaived = [b for b in gate_check(review) if not b.waivable or not (waivers.get(b.key) or "").strip()]
     if unwaived:
         raise GateBlocked(unwaived)
     with change_context(reason=f"Freeze for {review}", suppress_ripple=True):

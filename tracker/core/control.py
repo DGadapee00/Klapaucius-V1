@@ -25,6 +25,8 @@ def category_frozen(model_cls, instance):
         return _has_baseline("PDR")
     if model_cls is m.Parameter:
         return instance.group != "threshold" and _has_baseline("PDR")
+    if model_cls is m.Subsystem:
+        return bool(instance.is_flight) and _has_baseline("PDR")
     return False
 
 
@@ -118,7 +120,7 @@ def sign(cr, role_name, person, decision, comment=""):
         raise ValidationError(f"{role_name} isn't a required sign-off for {cr.code} ({', '.join(cr.required_roles)}).")
     if decision not in ("Approve", "Reject"):
         raise ValidationError("Decision is Approve or Reject.")
-    role = m.Role.objects.get(name=role_name)
+    role = m.Role.all_objects.get(name=role_name)
     signoff = m.SignOff.objects.create(change_request=cr, role=role, person=person, decision=decision, comment=comment)
     if decision == "Reject":
         cr.state, cr.decided_at = "Rejected", timezone.now()
@@ -134,12 +136,37 @@ def sign(cr, role_name, person, decision, comment=""):
     return signoff
 
 
+def _relock(item):
+    """Put an item back under the freeze its category is in (the same states freeze() sets)."""
+    cls = type(item)
+    fields = {}
+    if isinstance(item, m.Requirement):
+        if item.status == "Draft" and category_frozen(cls, item):
+            fields["status"] = "Frozen"
+        if _has_baseline("CDR") and not item.verification_frozen:
+            fields["verification_frozen"] = True
+    elif isinstance(item, m.Subsystem):
+        if category_frozen(cls, item) and not item.allocation_frozen:
+            fields["allocation_frozen"] = True
+    elif hasattr(item, "frozen") and category_frozen(cls, item) and not item.frozen:
+        fields["frozen"] = True
+    if fields:
+        for name, value in fields.items():
+            setattr(item, name, value)
+        item.save(action="state")
+
+
 @transaction.atomic
 def implement(cr):
     cr.refresh_from_db()
     if cr.state != "Approved":
         raise ValidationError(f"{cr.code} is {cr.state}; only an Approved change request can be implemented.")
     _set_interface_status(cr, "Changed", "Agreed", f"{cr.code} implemented")
+    with change_context(change_request=cr, reason=f"{cr.code} implemented"):
+        for ref in cr.affected_refs:
+            item = resolve(ref)
+            if item is not None:
+                _relock(item)
     cr.state, cr.implemented_at = "Implemented", timezone.now()
     cr.save()
     _log_cr(cr, "Implemented")
@@ -157,6 +184,6 @@ def agree_interface(iface, signoffs):
     for role, person in signoffs:
         if not person.strip():
             raise ValidationError(f"Enter the name of the person signing for {role}.")
-        m.SignOff.objects.create(interface=iface, role=m.Role.objects.get(name=role), person=person, decision="Approve")
+        m.SignOff.objects.create(interface=iface, role=m.Role.all_objects.get(name=role), person=person, decision="Approve")
     iface.status = "Agreed"
     iface.save(action="state")
