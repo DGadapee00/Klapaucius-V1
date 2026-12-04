@@ -1,6 +1,6 @@
 # Hosted tracker with GitHub sign-in: design
 
-Status: drafted 2026-12-04 for approval.
+Status: drafted 2026-12-04; builder check done; awaiting approval.
 
 ## Intent and the why
 
@@ -84,6 +84,11 @@ The playbook's rules (freezing, change requests, sign-offs, needs-review flags) 
 - Who manages members:
   - People holding the **Systems lead** role add, edit and deactivate members on the Team page.
   - Bootstrapping: a management command `add_member <login> --name "…" --role "Systems lead"` creates the first members from the PythonAnywhere console.
+- **Self-granted roles (decided by the user: trust plus the audit trail).**
+  - A Systems lead may change anyone's roles, their own included, and may then sign for a role they gave themselves.
+  - Every role change is logged.
+  - A change a member makes to **their own** roles is also shown on the dashboard's warnings panel for 14 days, for example: "Dalton Gadapee (@DGadapee00) gave themselves EPS lead on 2026-12-05".
+- **A required role nobody holds.** If a submitted change request needs a role with no active holder, it can't be approved yet. Its page says "No one holds the EPS lead role. Ask a Systems lead to assign it." Nothing else changes.
 - The existing Role list stays. The Team page shows which members hold each role.
 - *Builder's call, settled:* when hosted, a role's "Name" field (`Role.person`) is filled in automatically from the active members who hold it, comma-separated, and can't be typed. This keeps `roles.csv` and the public Pages copy showing who can actually sign. Locally it stays free text.
 
