@@ -5,3 +5,4 @@ from .domain import (  # noqa: F401
     Evidence, Interface, Milestone, MissionItem, Part, Requirement, Resource,
     Risk, Role, SoftwareTool, Subsystem,
 )
+from .tracking import ChangeEntry  # noqa: F401,E402

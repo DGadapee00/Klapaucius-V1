@@ -6,6 +6,7 @@ from django.core.management.base import CommandError
 from django.db import transaction
 
 from . import models as m
+from .context import change_context
 
 # Deleted in reverse dependency order when --force is used.
 _DOMAIN_MODELS = [
@@ -31,7 +32,8 @@ def load_seed(path: Path, force: bool = False) -> None:
         if not force:
             raise CommandError("Database is not empty; use --force")
         _clear_all()
-    _load(data)
+    with change_context(operator="import", reason="Seed from Sheet revision 12", suppress_ripple=True):
+        _load(data)
 
 
 def _load(data):

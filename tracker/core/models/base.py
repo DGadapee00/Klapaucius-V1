@@ -1,6 +1,10 @@
 """The shared base for every tracked item."""
+import datetime
+
 from django.core.exceptions import ValidationError
-from django.db import models
+from django.db import models, transaction
+
+from ..context import current
 
 
 def choices(*labels):
@@ -67,3 +71,72 @@ class TrackedModel(models.Model):
 
     def controlled_fields(self):
         return ()
+
+    # --- The save pipeline -------------------------------------------------
+
+    @classmethod
+    def logged_fields(cls):
+        return [f for f in cls._meta.concrete_fields if f.name != "id"]
+
+    def _value_for_log(self, field):
+        if field.is_relation:
+            related = getattr(self, field.name)
+            return None if related is None else str(related.code)
+        value = getattr(self, field.attname)
+        if isinstance(value, (datetime.date, datetime.datetime)):
+            return value.isoformat()
+        return value
+
+    def diff_from(self, old):
+        """{field name: [old, new]} for every changed field (all set fields when old is None)."""
+        changes = {}
+        for f in self.logged_fields():
+            new = self._value_for_log(f)
+            before = old._value_for_log(f) if old is not None else None
+            if old is None:
+                if new not in (None, "", False):
+                    changes[f.name] = [None, new]
+            elif before != new:
+                changes[f.name] = [before, new]
+        return changes
+
+    def guard(self, old, diff):
+        """Refuse edits a freeze forbids. Filled in by change control."""
+
+    def guard_delete(self):
+        """Refuse deletes a freeze forbids. Filled in by change control."""
+
+    def check_dependents(self):
+        """Refuse a delete that would leave other items dangling."""
+
+    def after_change(self, old, diff, entry):
+        """Ripple to linked items. Filled in by the ripple module."""
+
+    def save(self, *args, action=None, **kwargs):
+        from .tracking import ChangeEntry
+
+        with transaction.atomic():
+            self.full_clean()
+            old = type(self).all_objects.filter(pk=self.pk).first() if self.pk else None
+            if old is not None and self.CODE_FIELD != "pk" and old.code != self.code:
+                raise ValidationError({self.CODE_FIELD: "IDs can't be changed once created."})
+            diff = self.diff_from(old)
+            self.guard(old, diff)
+            super().save(*args, **kwargs)
+            entry = None
+            if old is None or diff:
+                ctx = current()
+                entry = ChangeEntry.objects.create(
+                    operator=ctx.operator, ref=self.ref,
+                    action=action or ("create" if old is None else "update"),
+                    changes=diff, reason=ctx.reason,
+                    **({"change_request": ctx.change_request} if ctx.change_request is not None else {}),
+                )
+                self.after_change(old, diff, entry)
+            return entry
+
+    def soft_delete(self):
+        self.guard_delete()
+        self.check_dependents()
+        self.deleted = True
+        return self.save(action="delete")
