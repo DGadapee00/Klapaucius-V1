@@ -1,0 +1,8 @@
+order,Milestone,Review,Target date,Entry criteria (what must be frozen or working),Status,Notes
+1,SRR — System Requirements Review,SRR,,"Mission objective, ConOps and system requirements frozen",Not started,
+2,PDR — Preliminary Design Review,PDR,,"Block diagram, interface documents, budgets and risk list frozen",Not started,
+3,FlatSat demo,,,All boards wired on the bench running flight software; magnetometer reads the field; torquers respond to commands,Not started,
+4,Cage complete,,,Helmholtz cage built and its field mapped,Not started,
+5,CDR — Critical Design Review,CDR,,"Schematics, CAD, test plans and verification matrix frozen",Not started,
+6,TRR — Test Readiness Review,TRR,,Flight unit built; test procedures written and reviewed,Not started,
+7,Detumble demo,,,MIS-1 verified in the cage,Not started,

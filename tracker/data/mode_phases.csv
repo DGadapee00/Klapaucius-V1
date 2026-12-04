@@ -1,0 +1,4 @@
+Mode,order,Duration (min),Notes,frozen
+Idle,1,10,Setup and checkout,False
+Detumble,2,30,Input. Allows for repeated spins; the ideal estimate is on Calculators,False
+Downlink,3,10,Send the run's data to the ground station,False

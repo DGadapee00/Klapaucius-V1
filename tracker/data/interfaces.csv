@@ -1,0 +1,13 @@
+ID,From,To,Type,Description,Connector / protocol,Owner (from),Owner (to),Status,ICD link,Notes
+IF-01,EPS,OBC,Power,Regulated 3.3 V supply to the flight computer,Header pins / JST-PH,EPS lead,OBC / FSW lead,Open,,
+IF-02,EPS,ADCS,Power,Battery voltage to the torquer drivers (VM),Wire pair,EPS lead,ADCS lead,Open,,
+IF-03,OBC,ADCS,Data,RM3100 magnetometer readings,SPI (or I²C),OBC / FSW lead,ADCS lead,Open,,
+IF-04,OBC,ADCS,Data,LSM6DSOX gyro readings,I²C (STEMMA QT),OBC / FSW lead,ADCS lead,Open,,
+IF-05,OBC,ADCS,Data,Torquer commands to the DRV8833 drivers,6 GPIO / PWM (2 per coil),OBC / FSW lead,ADCS lead,Open,,
+IF-06,OBC,Comms,Data,Telemetry and commands to the RFM95W radio,SPI,OBC / FSW lead,Comms and ground station lead,Open,,
+IF-07,OBC,EPS,Data,Battery and torquer current from the INA219 sensors,I²C,OBC / FSW lead,EPS lead,Open,,
+IF-08,ADCS,ADCS,Magnetic,Torquer fields at the magnetometer,—,ADCS lead,ADCS lead,Open,,Drives requirement FSW-1
+IF-09,Structure,ADCS,Mechanical,Board and coil mounting in the 1U frame,Fasteners / printed mounts,Structures lead,ADCS lead,Open,,
+IF-10,Comms,Ground station,RF,915 MHz LoRa link,"LoRa, SF7 / 125 kHz",Comms and ground station lead,Comms and ground station lead,Open,,
+IF-11,Test equipment,ADCS,Magnetic,Simulated orbit field at the spacecraft,—,Test equipment lead,ADCS lead,Open,,Field uniformity is risk R-04
+IF-12,Test equipment,Structure,Mechanical,Suspension attach point at the center of mass,—,Test equipment lead,Structures lead,Open,,

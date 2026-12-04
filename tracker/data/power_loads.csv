@@ -1,0 +1,8 @@
+Component,Subsystem,Idle (mW),Detumble (mW),Downlink (mW),Notes,Formula,frozen
+Pico 2 flight computer,OBC,80,80,80,Est.,,False
+RM3100 magnetometer,ADCS,1,3,1,Est.,,False
+LSM6DSOX gyro,ADCS,2,2,2,Est.,,False
+Torquers (3 coils),ADCS,0,,0,"Coil power × duty cycle, from Calculators",torquers_detumble,False
+DRV8833 drivers (2),ADCS,1,2,1,Est.,,False
+RFM95W radio,Comms,100,0,330,"~30 mA receiving, ~100 mA transmitting at 3.3 V; off during detumble",,False
+INA219 sensors (2),EPS,7,7,7,Est.,,False

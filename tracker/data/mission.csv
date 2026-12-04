@@ -1,0 +1,15 @@
+order,Item,Description,frozen
+1,Mission name,Klapaucius V1,False
+2,Objective (MO-1),Demonstrate magnetic detumbling of the CubeSat in a ground Helmholtz cage.,False
+3,Mission type,"Ground demonstration, designed to CubeSat standards as if it would fly",False
+4,Form factor,1U,False
+5,Success criteria,[TBD] For example: MIS-1 met in 3 consecutive runs,False
+6,ConOps 1: Setup,Suspend the powered spacecraft at its center of mass inside the cage and check telemetry.,False
+7,ConOps 2: Field,The cage cancels Earth's field and plays back a simulated orbit field.,False
+8,ConOps 3: Spin-up,An operator spins the spacecraft to about 10 deg/s.,False
+9,ConOps 4: Detumble,"Flight software runs B-dot control, blanking the torquers before each magnetometer sample.",False
+10,ConOps 5: Telemetry,"Gyro rate, field and power data stream to the ground station over LoRa.",False
+11,ConOps 6: Analysis,Compare the measured rate decay with the Basilisk simulation and the Calculators estimate.,False
+12,Assumptions,No launch planned; 1U form factor; tested only on the ground; commercial (not space-rated) parts.,False
+13,Constraints,Team budget (see Budgets); UNF lab space; team availability around exams.,False
+14,Out of scope,"Orbit operations, launch, solar power, thermal-vacuum testing.",False

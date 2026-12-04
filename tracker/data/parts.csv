@@ -1,0 +1,24 @@
+ID,Item,Subsystem,Buy qty,Buy qty formula,Unit cost ($),Status,Link,Flight qty,Unit mass (g),Supplier,Notes,Total cost ($),Flight mass (g)
+P-01,RM3100 magnetometer breakout,ADCS,2,,39.13,Candidate,https://gnss.store/products/elt0327,1,2,"GNSS Store (Eltehs SIA, Latvia)",1 flight + 1 spare. Listed at €35 ex. tax (~$39). Unit mass est.,78.26,2.0
+P-02,LSM6DSOX 6-DoF IMU (gyro),ADCS,1,,11.95,Candidate,https://www.adafruit.com/products/4438,1,2,Adafruit,Measures body rate to verify MIS-1. Unit mass est.,11.95,2.0
+P-03,DRV8833 dual H-bridge driver,ADCS,2,,5.95,Candidate,https://www.adafruit.com/products/3297,2,2,Adafruit,"2 channels per board, 1.2 A per channel, 2.7–10.8 V. Two boards drive the 3 torquers.",11.9,4.0
+P-04,"30 AWG magnet wire, 4 oz spool (~800 ft)",ADCS,1,,18,To source,https://www.remingtonindustries.com/magnet-wire/magnet-wire-30-awg-enameled-copper-8-spool-sizes/,0,0,Remington Industries,For the 3 torquer coils (~64 m each; see Calculators). Price est.; the $12.51 2 oz spool is too short.,18.0,0.0
+P-05,"Torquer coils, wound in-house",ADCS,3,,0,To build,,3,35,In-house,Air-core coils on printed forms: ~29 g of wire each (Calculators) plus the form.,0.0,105.0
+P-06,Raspberry Pi Pico 2 (flight computer),OBC,2,,5.75,Candidate,https://www.sparkfun.com/raspberry-pi-pico-2.html,1,3,SparkFun,1 flight + 1 for the FlatSat bench.,11.5,3.0
+P-07,"18650 Li-ion cell, 3.7 V 2200 mAh",EPS,2,,9.95,Candidate,https://www.adafruit.com/products/1781,1,46,Adafruit,Out of stock at Adafruit (Dec 2026); find an alternate. Use a protected cell.,19.9,46.0
+P-08,bq24074 Li-ion charger,EPS,1,,14.95,Candidate,https://www.adafruit.com/products/4755,1,4,Adafruit,USB / DC / solar input. Unit mass est.,14.95,4.0
+P-09,Pololu S7V8F3 3.3 V buck-boost regulator,EPS,1,,9.95,Candidate,https://www.pololu.com/product/2122,1,1,Pololu,"2.7–11.8 V in, up to ~1 A out. Unit mass est.",9.95,1.0
+P-10,INA219 current sensor,EPS,2,,9.95,Candidate,https://www.adafruit.com/products/904,2,2,Adafruit,"Battery and torquer current telemetry, to check the power budget against reality.",19.9,4.0
+P-11,RFM95W LoRa 915 MHz radio,Comms,1,,19.95,Candidate,https://www.adafruit.com/products/3072,1,3,Adafruit,"~100 mA transmitting at +20 dBm, ~30 mA receiving.",19.95,3.0
+P-12,"1U frame, printed PETG",Structure,1,,0,To build,,1,150,In-house (Bambu P1S),Mass est. A machined aluminum frame is a later option.,0.0,150.0
+P-13,"PETG filament, 1 kg",Structure,1,,20,To source,,0,0,Local / online,Price est.,20.0,0.0
+P-14,"Wiring, headers, perfboard, connectors",Harness,1,,25,To source,,1,30,Various,Price and mass est.,25.0,30.0
+P-15,RFM95W LoRa radio (ground side),Ground station,1,,19.95,Candidate,https://www.adafruit.com/products/3072,0,0,Adafruit,Pairs with P-11.,19.95,0.0
+P-16,Raspberry Pi Pico 2 (ground station),Ground station,1,,5.75,Candidate,https://www.sparkfun.com/raspberry-pi-pico-2.html,0,0,SparkFun,Runs the ground receiver and logs telemetry.,5.75,0.0
+P-17,18 AWG magnet wire (per lb),Test equipment,,cage_wire_lb_roundup,30,To source,,0,0,Remington Industries or similar,Buy qty is calculated from the cage design in Calculators. Price per lb est.,240.0,0.0
+P-18,Cage frame materials,Test equipment,1,,60,To source,,0,0,Local hardware store,"PVC pipe and fittings, or printed corners with aluminum extrusion. Price est.",60.0,0.0
+P-19,DRV8871 3.6 A motor driver,Test equipment,3,,7.5,Candidate,https://www.adafruit.com/products/3190,0,0,Adafruit,"One per cage axis. 6.5–45 V, ~2 A default current limit.",22.5,0.0
+P-20,12 V 5 A power supply,Test equipment,1,,24.95,Candidate,https://www.adafruit.com/products/352,0,0,Adafruit,Out of stock at Adafruit (Dec 2026). Check against cage power in Calculators.,24.95,0.0
+P-21,LIS3MDL reference magnetometer,Test equipment,1,,12.5,Candidate,https://www.adafruit.com/products/4479,0,0,Adafruit,Independent field reference for mapping and checking the cage.,12.5,0.0
+P-22,Raspberry Pi Pico 2 (cage controller),Test equipment,1,,5.75,Candidate,https://www.sparkfun.com/raspberry-pi-pico-2.html,0,0,SparkFun,Plays back the simulated orbit field.,5.75,0.0
+P-23,Suspension line (Kevlar or braided),Test equipment,1,,10,To source,,0,0,Local / online,"Thin, low-torsion line; see risk R-02. Price est.",10.0,0.0

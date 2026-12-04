@@ -1,0 +1,11 @@
+Subsystem,Lead,Status,Scope,Mass allocation (g),Flight hardware,Requirement ID prefixes,Notes,allocation frozen
+Systems,Systems lead,Not started,"Requirements, budgets, interfaces, risk, reviews",,False,"MO-,MIS-,SYS-","Requirement IDs: MO-, MIS-, SYS-",False
+ADCS,ADCS lead,Not started,"Magnetometer, gyro, torquers and drivers, detumble control law",250,True,ADCS-,Requirement IDs: ADCS-,False
+EPS,EPS lead,Not started,"Battery, charging, regulation, current telemetry",150,True,EPS-,Requirement IDs: EPS-,False
+OBC,OBC / FSW lead,Not started,Flight computer and flight software,50,True,"OBC-,FSW-","Requirement IDs: OBC-, FSW-",False
+Comms,Comms and ground station lead,Not started,Spacecraft radio and link,30,True,COM-,Requirement IDs: COM-,False
+Structure,Structures lead,Not started,"1U frame, mounting, center of mass",400,True,STR-,Requirement IDs: STR-,False
+Harness,Systems lead,Not started,"Wiring, connectors, board stack",80,True,HAR-,Requirement IDs: HAR-,False
+Thermal,Systems lead,Not started,Temperatures for magnetometer calibration (no thermal hardware),0,True,THM-,Requirement IDs: THM-. No thermal hardware for the ground demo,False
+Test equipment,Test equipment lead,Not started,"Helmholtz cage, suspension, cage controller",,False,GSE-,"Requirement IDs: GSE-. Not part of the spacecraft, so no mass allocation",False
+Ground station,Comms and ground station lead,Not started,"Ground radio, logging, plots",,False,GS-,"Requirement IDs: GS-. Not part of the spacecraft, so no mass allocation",False

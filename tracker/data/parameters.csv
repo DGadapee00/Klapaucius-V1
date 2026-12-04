@@ -1,0 +1,29 @@
+Key,Parameter,Value,Unit,Group,Notes,Source part,frozen
+form_factor_u,Form factor,1,U,budget,"Input. Sets the mass limit (1U=2 kg, 1.5U=3, 2U=4, 3U=6)",,False
+cost_budget,Cost budget,1000,$,budget,Placeholder. Set by the team,,False
+battery_capacity_mah,Battery capacity,2200,mAh,budget,From P-07,P-07,False
+battery_voltage_v,Battery voltage,3.7,V,budget,Nominal,P-07,False
+usable_dod,Usable depth of discharge,0.8,,budget,Assumption,,False
+regulator_efficiency,Regulator efficiency,0.85,,budget,Assumption,,False
+lora_throughput_bps,LoRa throughput,5470,bit/s,budget,Approx. at SF7 / 125 kHz,,False
+torquer_turns,"Turns, N",200,turns,torquer,Input,,False
+torquer_side_m,Coil side length,0.08,m,torquer,Input. Square air-core coil on a 1U face,,False
+torquer_wire_ohm_per_m,Wire resistance,0.3386,Ω/m,torquer,30 AWG copper,,False
+torquer_wire_g_per_m,Wire mass,0.456,g/m,torquer,30 AWG copper,,False
+torquer_drive_v,Drive voltage,3.7,V,torquer,Input. Battery nominal; DRV8833 runs on 2.7–10.8 V,,False
+cube_side_m,Cube side length,0.1,m,detumble,1U,,False
+field_ut,"Field strength, B",40,µT,detumble,Input. LEO-like field set by the cage,,False
+initial_rate_dps,Initial rate,10,deg/s,detumble,From MIS-1,,False
+final_rate_dps,Final rate,1,deg/s,detumble,From MIS-1,,False
+torquer_duty,Torquer duty cycle,0.5,,detumble,Input. Fraction of time torquers are on (FSW-1 blanking),,False
+geometry_factor,Geometry factor,0.5,,detumble,Assumption. Average usable fraction of m × B,,False
+cage_side_m,"Coil side length, a",0.6,m,cage,Input. Must fit the suspended 1U with room to spin,,False
+cage_turns,"Turns per coil, N",30,turns,cage,Input,,False
+cage_target_field_ut,Target field,100,µT,cage,Input. Enough to cancel Earth's ~45–50 µT and add a LEO-like field,,False
+cage_wire_ohm_per_m,Wire resistance,0.02095,Ω/m,cage,18 AWG copper,,False
+cage_wire_g_per_m,Wire mass,7.37,g/m,cage,18 AWG copper,,False
+min_mass_margin,Minimum mass margin,0.2,,threshold,Warn below this,,False
+min_energy_margin,Minimum energy margin,0.2,,threshold,Warn below this,,False
+torquer_driver_max_a,Torquer driver limit,1.2,A,threshold,DRV8833 per channel,P-03,False
+cage_driver_max_a,Cage driver limit,2,A,threshold,DRV8871 default current limit,P-19,False
+cage_supply_max_w,Cage supply rating,60,W,threshold,12 V 5 A supply,P-20,False

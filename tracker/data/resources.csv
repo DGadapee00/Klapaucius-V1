@@ -1,0 +1,16 @@
+Resource,Link,Use it for,Type
+Klapaucius-V1 repo,https://github.com/DGadapee00/Klapaucius-V1,"Code, documents, and the requirements register",Project
+SE playbook,https://github.com/DGadapee00/Klapaucius-V1/blob/main/docs/SE-PLAYBOOK.md,"One-page process: reviews, change control, what to read",Project
+Requirements guide,https://github.com/DGadapee00/Klapaucius-V1/blob/main/docs/requirements/README.md,How to write and track requirements,Project
+CubeSat Software Stack sheet,https://claude.ai/artifact/9wvecHn5bqGYvgFxUoHjWH,The original software tracker (also on the Software tab),Project
+NASA Systems Engineering Handbook,https://ntrs.nasa.gov/citations/20170001761,Reference; read only the sections listed in the playbook,Reference
+"Expanded Guidance for NASA SE, Vol. 1",https://ntrs.nasa.gov/citations/20170007238,Interface documents (section 6.3.2) and deeper guidance,Reference
+CubeSat Design Specification Rev 14.1,https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf,"Dimensions, mass limits, inhibits",Standard
+Quad-Mag RM3100 paper (2022),https://gi.copernicus.org/articles/11/375/2022/,"RM3100 noise, calibration, temperature drift",Paper
+RM3100 radiation paper (2020),https://gi.copernicus.org/articles/9/499/2020/gi-9-499-2020.pdf,RM3100 radiation tolerance,Paper
+RM3100 user manual,https://www.manualsdir.com/manuals/373154/pni-rm3100-sensor-suite.html,"Registers, cycle counts, wiring",Datasheet
+DRV8833 guide,https://learn.adafruit.com/adafruit-drv8833-dc-stepper-motor-driver-breakout-board,Driving the torquers,Guide
+LSM6DSOX guide,https://learn.adafruit.com/lsm6dsox-and-ism330dhc-6-dof-imu?view=all,Reading the gyro,Guide
+INA219 guide,https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout/overview,Measuring current for the power budget,Guide
+bq24074 charger guide,https://learn.adafruit.com/adafruit-bq24074-universal-usb-dc-solar-charger-breakout/overview,Battery charging,Guide
+SPICEsat slosh paper,https://arxiv.org/html/2412.20659v1,"The slosh experiment idea, for a later project",Paper

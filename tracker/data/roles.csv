@@ -1,0 +1,8 @@
+Role,Name,Responsibilities,Contact
+Systems lead,,"Requirements, budgets, interfaces, risk, reviews",
+ADCS lead,,"Magnetometer, gyro, torquers, detumble control law and simulation",
+EPS lead,,"Battery, charging, regulation, power budget",
+OBC / FSW lead,,"Flight computer and flight software, including FSW-1",
+Comms and ground station lead,,"LoRa link, ground station, telemetry display",
+Structures lead,,"1U frame, mounting, mass properties",
+Test equipment lead,,"Helmholtz cage, suspension, cage controller",

@@ -1,0 +1,4 @@
+Source,Channels,Bits per sample,Rate (Hz),Notes,frozen
+RM3100 magnetometer,3,24,10,24-bit result per axis,False
+LSM6DSOX gyro,3,16,10,,False
+"Housekeeping (power, temperatures, mode)",8,16,1,,False

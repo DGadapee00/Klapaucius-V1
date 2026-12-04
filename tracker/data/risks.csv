@@ -1,0 +1,8 @@
+ID,Risk,Subsystem,Likelihood (1–5),Consequence (1–5),Owner,Mitigation,Status,Notes,Score
+R-01,"If torquer fields swamp the magnetometer, then the detumble loop can't sense the field.",ADCS,4,4,ADCS lead,Blank the torquers before each sample (FSW-1); measure the interference in the cage early.,Open,,16
+R-02,"If the suspension line's torsion is comparable to the torquer torque, then the detumble demo is inconclusive.",Test equipment,3,4,Test equipment lead,"Use long, thin, low-torsion line and measure its torsion constant; consider an air bearing later.",Open,,12
+R-03,"If RM3100 offsets shift at each power cycle, then field readings are biased.",ADCS,4,2,ADCS lead,Calibrate at each boot in a known cage field.,Open,,8
+R-04,"If the cage field isn't uniform over the spacecraft, then test results are misleading.",Test equipment,2,3,Test equipment lead,Use square-pair spacing of 0.5445a; map the field with the LIS3MDL before testing.,Open,,6
+R-05,"If key parts stay out of stock (battery, power supply), then the schedule slips.",EPS,3,2,Systems lead,Find alternate suppliers; order long-lead parts and spares early.,Open,,6
+R-06,"If team availability drops around exams, then reviews slip.",Systems,4,3,Systems lead,Schedule reviews outside exam weeks; keep documents current so others can pick up work.,Open,,12
+R-07,"If a Li-ion cell is shorted or overcharged, then it can catch fire.",EPS,2,5,EPS lead,Use protected cells and a fuse; charge only when supervised; store cells in a fire-safe bag.,Open,,10
