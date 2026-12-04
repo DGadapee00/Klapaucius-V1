@@ -12,6 +12,8 @@ The software stack is now kept in the [project tracker app](tracker/) (Software 
 
 [`tracker/`](tracker/) is the project tracker: a small web app you run locally (see [`tracker/README.md`](tracker/README.md) for setup). It holds the dashboard, mission and ConOps, requirements, subsystems, parts and costs with purchase links, mass / power / energy / data / cost budgets, torquer and Helmholtz cage calculators, interfaces with an N² diagram, risks, schedule, team, software stack, and resources. It also enforces the [SE playbook](docs/SE-PLAYBOOK.md): every change is logged, linked items get flagged for review, and frozen items change only through an approved change request.
 
+A read-only copy is published at <https://dgadapee00.github.io/Klapaucius-V1/> and updates every time a snapshot is pushed to `main`.
+
 The CSV files in this repo (`docs/requirements/requirements.csv`, `software-stack.csv`, and the tables in `tracker/data/`) are snapshots written by the app with `python manage.py snapshot`. Edit the data in the app, not in the CSVs.
 
 The old [Klapaucius V1 Project Tracker Sheet](https://claude.ai/artifact/R267hCXntkgy2kePJooYAJ) is read-only until cutover. After its last capture it stays only as a reference.

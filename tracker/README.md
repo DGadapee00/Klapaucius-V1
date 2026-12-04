@@ -53,6 +53,16 @@ python manage.py restore --force
 
 **Change log.** Every create, edit, delete, link, sign-off and freeze is recorded with who, when, what changed and why. Each item's page shows its history, and the **Change log** page shows all of it. You can filter the log by kind, subsystem, date or change request.
 
+## Read-only copy on GitHub Pages
+
+A read-only copy of the tracker is published at <https://dgadapee00.github.io/Klapaucius-V1/>, so anyone can browse the dashboard, budgets, requirements, N² diagram and change log without installing anything. It's rebuilt automatically from `tracker/data/backup.json` each time a snapshot is pushed to `main` (the workflow is `.github/workflows/pages.yml`). It has no editing: changes are made in the app, then you take a snapshot, commit and push.
+
+The site is public, like the repo. The change log on it shows the names people type in "Working as".
+
+**One-time setup:** in the repo on GitHub, go to Settings → Pages and set **Source** to **GitHub Actions**. Then run the workflow once from the Actions tab ("Publish tracker to Pages" → Run workflow), or push a snapshot.
+
+To build the site locally: `python manage.py build_site --out ../_site --base /Klapaucius-V1/`.
+
 ## Commands
 
 | Command | What it does |
@@ -60,4 +70,5 @@ python manage.py restore --force
 | `python manage.py seed [--force]` | Load `seed/sheet.json` (the data captured from the Sheet) into an empty database |
 | `python manage.py snapshot` | Write the CSVs and `data/backup.json` |
 | `python manage.py restore [--force]` | Rebuild the database from `data/backup.json` |
+| `python manage.py build_site --out DIR --base /PATH/` | Write the read-only static copy |
 | `pytest -q` | Run the tests |
