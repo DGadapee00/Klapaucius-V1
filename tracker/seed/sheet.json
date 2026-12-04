@@ -1,0 +1,1955 @@
+{
+  "source": "Klapaucius V1 Project Tracker (Claude Sheet), revision 12, captured 2026-12-04",
+  "roles": [
+    {
+      "name": "Systems lead",
+      "person": "",
+      "responsibilities": "Requirements, budgets, interfaces, risk, reviews",
+      "contact": ""
+    },
+    {
+      "name": "ADCS lead",
+      "person": "",
+      "responsibilities": "Magnetometer, gyro, torquers, detumble control law and simulation",
+      "contact": ""
+    },
+    {
+      "name": "EPS lead",
+      "person": "",
+      "responsibilities": "Battery, charging, regulation, power budget",
+      "contact": ""
+    },
+    {
+      "name": "OBC / FSW lead",
+      "person": "",
+      "responsibilities": "Flight computer and flight software, including FSW-1",
+      "contact": ""
+    },
+    {
+      "name": "Comms and ground station lead",
+      "person": "",
+      "responsibilities": "LoRa link, ground station, telemetry display",
+      "contact": ""
+    },
+    {
+      "name": "Structures lead",
+      "person": "",
+      "responsibilities": "1U frame, mounting, mass properties",
+      "contact": ""
+    },
+    {
+      "name": "Test equipment lead",
+      "person": "",
+      "responsibilities": "Helmholtz cage, suspension, cage controller",
+      "contact": ""
+    }
+  ],
+  "subsystems": [
+    {
+      "name": "Systems",
+      "lead": "Systems lead",
+      "status": "Not started",
+      "scope": "Requirements, budgets, interfaces, risk, reviews",
+      "mass_allocation_g": null,
+      "is_flight": false,
+      "req_prefixes": [
+        "MO-",
+        "MIS-",
+        "SYS-"
+      ],
+      "notes": "Requirement IDs: MO-, MIS-, SYS-"
+    },
+    {
+      "name": "ADCS",
+      "lead": "ADCS lead",
+      "status": "Not started",
+      "scope": "Magnetometer, gyro, torquers and drivers, detumble control law",
+      "mass_allocation_g": 250,
+      "is_flight": true,
+      "req_prefixes": [
+        "ADCS-"
+      ],
+      "notes": "Requirement IDs: ADCS-"
+    },
+    {
+      "name": "EPS",
+      "lead": "EPS lead",
+      "status": "Not started",
+      "scope": "Battery, charging, regulation, current telemetry",
+      "mass_allocation_g": 150,
+      "is_flight": true,
+      "req_prefixes": [
+        "EPS-"
+      ],
+      "notes": "Requirement IDs: EPS-"
+    },
+    {
+      "name": "OBC",
+      "lead": "OBC / FSW lead",
+      "status": "Not started",
+      "scope": "Flight computer and flight software",
+      "mass_allocation_g": 50,
+      "is_flight": true,
+      "req_prefixes": [
+        "OBC-",
+        "FSW-"
+      ],
+      "notes": "Requirement IDs: OBC-, FSW-"
+    },
+    {
+      "name": "Comms",
+      "lead": "Comms and ground station lead",
+      "status": "Not started",
+      "scope": "Spacecraft radio and link",
+      "mass_allocation_g": 30,
+      "is_flight": true,
+      "req_prefixes": [
+        "COM-"
+      ],
+      "notes": "Requirement IDs: COM-"
+    },
+    {
+      "name": "Structure",
+      "lead": "Structures lead",
+      "status": "Not started",
+      "scope": "1U frame, mounting, center of mass",
+      "mass_allocation_g": 400,
+      "is_flight": true,
+      "req_prefixes": [
+        "STR-"
+      ],
+      "notes": "Requirement IDs: STR-"
+    },
+    {
+      "name": "Harness",
+      "lead": "Systems lead",
+      "status": "Not started",
+      "scope": "Wiring, connectors, board stack",
+      "mass_allocation_g": 80,
+      "is_flight": true,
+      "req_prefixes": [
+        "HAR-"
+      ],
+      "notes": "Requirement IDs: HAR-"
+    },
+    {
+      "name": "Thermal",
+      "lead": "Systems lead",
+      "status": "Not started",
+      "scope": "Temperatures for magnetometer calibration (no thermal hardware)",
+      "mass_allocation_g": 0,
+      "is_flight": true,
+      "req_prefixes": [
+        "THM-"
+      ],
+      "notes": "Requirement IDs: THM-. No thermal hardware for the ground demo"
+    },
+    {
+      "name": "Test equipment",
+      "lead": "Test equipment lead",
+      "status": "Not started",
+      "scope": "Helmholtz cage, suspension, cage controller",
+      "mass_allocation_g": null,
+      "is_flight": false,
+      "req_prefixes": [
+        "GSE-"
+      ],
+      "notes": "Requirement IDs: GSE-. Not part of the spacecraft, so no mass allocation"
+    },
+    {
+      "name": "Ground station",
+      "lead": "Comms and ground station lead",
+      "status": "Not started",
+      "scope": "Ground radio, logging, plots",
+      "mass_allocation_g": null,
+      "is_flight": false,
+      "req_prefixes": [
+        "GS-"
+      ],
+      "notes": "Requirement IDs: GS-. Not part of the spacecraft, so no mass allocation"
+    }
+  ],
+  "mission_items": [
+    {
+      "order": 1,
+      "label": "Mission name",
+      "description": "Klapaucius V1"
+    },
+    {
+      "order": 2,
+      "label": "Objective (MO-1)",
+      "description": "Demonstrate magnetic detumbling of the CubeSat in a ground Helmholtz cage."
+    },
+    {
+      "order": 3,
+      "label": "Mission type",
+      "description": "Ground demonstration, designed to CubeSat standards as if it would fly"
+    },
+    {
+      "order": 4,
+      "label": "Form factor",
+      "description": "1U"
+    },
+    {
+      "order": 5,
+      "label": "Success criteria",
+      "description": "[TBD] For example: MIS-1 met in 3 consecutive runs"
+    },
+    {
+      "order": 6,
+      "label": "ConOps 1: Setup",
+      "description": "Suspend the powered spacecraft at its center of mass inside the cage and check telemetry."
+    },
+    {
+      "order": 7,
+      "label": "ConOps 2: Field",
+      "description": "The cage cancels Earth's field and plays back a simulated orbit field."
+    },
+    {
+      "order": 8,
+      "label": "ConOps 3: Spin-up",
+      "description": "An operator spins the spacecraft to about 10 deg/s."
+    },
+    {
+      "order": 9,
+      "label": "ConOps 4: Detumble",
+      "description": "Flight software runs B-dot control, blanking the torquers before each magnetometer sample."
+    },
+    {
+      "order": 10,
+      "label": "ConOps 5: Telemetry",
+      "description": "Gyro rate, field and power data stream to the ground station over LoRa."
+    },
+    {
+      "order": 11,
+      "label": "ConOps 6: Analysis",
+      "description": "Compare the measured rate decay with the Basilisk simulation and the Calculators estimate."
+    },
+    {
+      "order": 12,
+      "label": "Assumptions",
+      "description": "No launch planned; 1U form factor; tested only on the ground; commercial (not space-rated) parts."
+    },
+    {
+      "order": 13,
+      "label": "Constraints",
+      "description": "Team budget (see Budgets); UNF lab space; team availability around exams."
+    },
+    {
+      "order": 14,
+      "label": "Out of scope",
+      "description": "Orbit operations, launch, solar power, thermal-vacuum testing."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "MO-1",
+      "traced_from": [],
+      "type": "Objective",
+      "text": "Demonstrate magnetic detumbling of the CubeSat in a ground Helmholtz cage.",
+      "rationale": "The team's goal is to learn systems engineering and integration on a mission that can be fully verified on the ground, since a launch during our time at UNF is unlikely.",
+      "owner": "Systems lead",
+      "verification_method": "",
+      "verification_level": "",
+      "verification_lead": "",
+      "status": "Draft",
+      "evidence": ""
+    },
+    {
+      "id": "MIS-1",
+      "traced_from": [
+        "MO-1"
+      ],
+      "type": "Mission",
+      "text": "The spacecraft shall reduce its body rate from 10 deg/s to below 1 deg/s within [TBD] minutes while suspended in the Helmholtz cage under a simulated LEO field.",
+      "rationale": "Measurable form of MO-1. 10 deg/s represents a post-deployment tumble; 1 deg/s is the detumbled threshold. [Team to confirm both values.]",
+      "owner": "Systems lead",
+      "verification_method": "Test",
+      "verification_level": "System",
+      "verification_lead": "Systems lead",
+      "status": "Draft",
+      "evidence": ""
+    },
+    {
+      "id": "SYS-F1",
+      "traced_from": [
+        "MIS-1"
+      ],
+      "type": "Functional",
+      "text": "The spacecraft shall measure the local magnetic field vector on three axes.",
+      "rationale": "B-dot detumble needs the rate of change of the field in the body frame.",
+      "owner": "ADCS lead",
+      "verification_method": "Test",
+      "verification_level": "Subsystem",
+      "verification_lead": "ADCS lead",
+      "status": "Draft",
+      "evidence": ""
+    },
+    {
+      "id": "SYS-F2",
+      "traced_from": [
+        "MIS-1"
+      ],
+      "type": "Functional",
+      "text": "The spacecraft shall generate a commandable magnetic dipole on three axes.",
+      "rationale": "Torque comes from m × B, so no propellant or moving parts are needed.",
+      "owner": "ADCS lead",
+      "verification_method": "Test",
+      "verification_level": "Subsystem",
+      "verification_lead": "ADCS lead",
+      "status": "Draft",
+      "evidence": ""
+    },
+    {
+      "id": "SYS-P1",
+      "traced_from": [
+        "SYS-F1"
+      ],
+      "type": "Performance",
+      "text": "The spacecraft shall measure each axis of the magnetic field to within ±[TBD] nT at no less than [TBD] Hz.",
+      "rationale": "Accuracy and sample rate must be enough to resolve dB/dt at a 10 deg/s tumble.",
+      "owner": "ADCS lead",
+      "verification_method": "Test",
+      "verification_level": "Component",
+      "verification_lead": "ADCS lead",
+      "status": "Draft",
+      "evidence": ""
+    },
+    {
+      "id": "SYS-P2",
+      "traced_from": [
+        "SYS-F2"
+      ],
+      "type": "Performance",
+      "text": "The spacecraft shall produce a magnetic dipole of at least [TBD] A·m² on each axis.",
+      "rationale": "Sets the detumble time together with field strength and spacecraft inertia: time ≈ IΔω / (mB). See Calculators.",
+      "owner": "ADCS lead",
+      "verification_method": "Test",
+      "verification_level": "Component",
+      "verification_lead": "ADCS lead",
+      "status": "Draft",
+      "evidence": ""
+    },
+    {
+      "id": "ADCS-1",
+      "traced_from": [
+        "MIS-1"
+      ],
+      "type": "Allocated",
+      "text": "The detumble controller shall bring the body rate below 1 deg/s within [TBD] minutes given the sensing in SYS-P1 and the dipole in SYS-P2.",
+      "rationale": "This is the controller's share of the MIS-1 time budget; the rest is margin.",
+      "owner": "ADCS lead",
+      "verification_method": "Analysis",
+      "verification_level": "Subsystem",
+      "verification_lead": "ADCS lead",
+      "status": "Draft",
+      "evidence": ""
+    },
+    {
+      "id": "EPS-1",
+      "traced_from": [
+        "SYS-P2"
+      ],
+      "type": "Allocated",
+      "text": "The EPS shall supply at least [TBD] mW peak to the torquer drivers while supplying at least [TBD] mW to the flight computer.",
+      "rationale": "Allocation from the power budget; the torquers are the largest load during detumble.",
+      "owner": "EPS lead",
+      "verification_method": "Test",
+      "verification_level": "Subsystem",
+      "verification_lead": "EPS lead",
+      "status": "Draft",
+      "evidence": ""
+    },
+    {
+      "id": "FSW-1",
+      "traced_from": [
+        "SYS-F1",
+        "SYS-F2"
+      ],
+      "type": "Derived",
+      "text": "Flight software shall command all torquers off at least [TBD] ms before each magnetometer sample.",
+      "rationale": "Derived from the decision to mount the torquers near the magnetometer: their fields would swamp the Earth-field reading. A magnetometer boom was not chosen because [TBD].",
+      "owner": "OBC / FSW lead",
+      "verification_method": "Test",
+      "verification_level": "System",
+      "verification_lead": "Systems lead",
+      "status": "Draft",
+      "evidence": ""
+    }
+  ],
+  "parts": [
+    {
+      "id": "P-01",
+      "item": "RM3100 magnetometer breakout",
+      "subsystem": "ADCS",
+      "buy_qty": 2,
+      "unit_cost": 39.13,
+      "status": "Candidate",
+      "link": "https://gnss.store/products/elt0327",
+      "flight_qty": 1,
+      "unit_mass_g": 2,
+      "supplier": "GNSS Store (Eltehs SIA, Latvia)",
+      "notes": "1 flight + 1 spare. Listed at €35 ex. tax (~$39). Unit mass est.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-02",
+      "item": "LSM6DSOX 6-DoF IMU (gyro)",
+      "subsystem": "ADCS",
+      "buy_qty": 1,
+      "unit_cost": 11.95,
+      "status": "Candidate",
+      "link": "https://www.adafruit.com/products/4438",
+      "flight_qty": 1,
+      "unit_mass_g": 2,
+      "supplier": "Adafruit",
+      "notes": "Measures body rate to verify MIS-1. Unit mass est.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-03",
+      "item": "DRV8833 dual H-bridge driver",
+      "subsystem": "ADCS",
+      "buy_qty": 2,
+      "unit_cost": 5.95,
+      "status": "Candidate",
+      "link": "https://www.adafruit.com/products/3297",
+      "flight_qty": 2,
+      "unit_mass_g": 2,
+      "supplier": "Adafruit",
+      "notes": "2 channels per board, 1.2 A per channel, 2.7–10.8 V. Two boards drive the 3 torquers.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-04",
+      "item": "30 AWG magnet wire, 4 oz spool (~800 ft)",
+      "subsystem": "ADCS",
+      "buy_qty": 1,
+      "unit_cost": 18.0,
+      "status": "To source",
+      "link": "https://www.remingtonindustries.com/magnet-wire/magnet-wire-30-awg-enameled-copper-8-spool-sizes/",
+      "flight_qty": 0,
+      "unit_mass_g": 0,
+      "supplier": "Remington Industries",
+      "notes": "For the 3 torquer coils (~64 m each; see Calculators). Price est.; the $12.51 2 oz spool is too short.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-05",
+      "item": "Torquer coils, wound in-house",
+      "subsystem": "ADCS",
+      "buy_qty": 3,
+      "unit_cost": 0.0,
+      "status": "To build",
+      "link": "",
+      "flight_qty": 3,
+      "unit_mass_g": 35,
+      "supplier": "In-house",
+      "notes": "Air-core coils on printed forms: ~29 g of wire each (Calculators) plus the form.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-06",
+      "item": "Raspberry Pi Pico 2 (flight computer)",
+      "subsystem": "OBC",
+      "buy_qty": 2,
+      "unit_cost": 5.75,
+      "status": "Candidate",
+      "link": "https://www.sparkfun.com/raspberry-pi-pico-2.html",
+      "flight_qty": 1,
+      "unit_mass_g": 3,
+      "supplier": "SparkFun",
+      "notes": "1 flight + 1 for the FlatSat bench.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-07",
+      "item": "18650 Li-ion cell, 3.7 V 2200 mAh",
+      "subsystem": "EPS",
+      "buy_qty": 2,
+      "unit_cost": 9.95,
+      "status": "Candidate",
+      "link": "https://www.adafruit.com/products/1781",
+      "flight_qty": 1,
+      "unit_mass_g": 46,
+      "supplier": "Adafruit",
+      "notes": "Out of stock at Adafruit (Dec 2026); find an alternate. Use a protected cell.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-08",
+      "item": "bq24074 Li-ion charger",
+      "subsystem": "EPS",
+      "buy_qty": 1,
+      "unit_cost": 14.95,
+      "status": "Candidate",
+      "link": "https://www.adafruit.com/products/4755",
+      "flight_qty": 1,
+      "unit_mass_g": 4,
+      "supplier": "Adafruit",
+      "notes": "USB / DC / solar input. Unit mass est.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-09",
+      "item": "Pololu S7V8F3 3.3 V buck-boost regulator",
+      "subsystem": "EPS",
+      "buy_qty": 1,
+      "unit_cost": 9.95,
+      "status": "Candidate",
+      "link": "https://www.pololu.com/product/2122",
+      "flight_qty": 1,
+      "unit_mass_g": 1,
+      "supplier": "Pololu",
+      "notes": "2.7–11.8 V in, up to ~1 A out. Unit mass est.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-10",
+      "item": "INA219 current sensor",
+      "subsystem": "EPS",
+      "buy_qty": 2,
+      "unit_cost": 9.95,
+      "status": "Candidate",
+      "link": "https://www.adafruit.com/products/904",
+      "flight_qty": 2,
+      "unit_mass_g": 2,
+      "supplier": "Adafruit",
+      "notes": "Battery and torquer current telemetry, to check the power budget against reality.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-11",
+      "item": "RFM95W LoRa 915 MHz radio",
+      "subsystem": "Comms",
+      "buy_qty": 1,
+      "unit_cost": 19.95,
+      "status": "Candidate",
+      "link": "https://www.adafruit.com/products/3072",
+      "flight_qty": 1,
+      "unit_mass_g": 3,
+      "supplier": "Adafruit",
+      "notes": "~100 mA transmitting at +20 dBm, ~30 mA receiving.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-12",
+      "item": "1U frame, printed PETG",
+      "subsystem": "Structure",
+      "buy_qty": 1,
+      "unit_cost": 0.0,
+      "status": "To build",
+      "link": "",
+      "flight_qty": 1,
+      "unit_mass_g": 150,
+      "supplier": "In-house (Bambu P1S)",
+      "notes": "Mass est. A machined aluminum frame is a later option.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-13",
+      "item": "PETG filament, 1 kg",
+      "subsystem": "Structure",
+      "buy_qty": 1,
+      "unit_cost": 20.0,
+      "status": "To source",
+      "link": "",
+      "flight_qty": 0,
+      "unit_mass_g": 0,
+      "supplier": "Local / online",
+      "notes": "Price est.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-14",
+      "item": "Wiring, headers, perfboard, connectors",
+      "subsystem": "Harness",
+      "buy_qty": 1,
+      "unit_cost": 25.0,
+      "status": "To source",
+      "link": "",
+      "flight_qty": 1,
+      "unit_mass_g": 30,
+      "supplier": "Various",
+      "notes": "Price and mass est.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-15",
+      "item": "RFM95W LoRa radio (ground side)",
+      "subsystem": "Ground station",
+      "buy_qty": 1,
+      "unit_cost": 19.95,
+      "status": "Candidate",
+      "link": "https://www.adafruit.com/products/3072",
+      "flight_qty": 0,
+      "unit_mass_g": 0,
+      "supplier": "Adafruit",
+      "notes": "Pairs with P-11.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-16",
+      "item": "Raspberry Pi Pico 2 (ground station)",
+      "subsystem": "Ground station",
+      "buy_qty": 1,
+      "unit_cost": 5.75,
+      "status": "Candidate",
+      "link": "https://www.sparkfun.com/raspberry-pi-pico-2.html",
+      "flight_qty": 0,
+      "unit_mass_g": 0,
+      "supplier": "SparkFun",
+      "notes": "Runs the ground receiver and logs telemetry.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-17",
+      "item": "18 AWG magnet wire (per lb)",
+      "subsystem": "Test equipment",
+      "buy_qty": null,
+      "unit_cost": 30.0,
+      "status": "To source",
+      "link": "",
+      "flight_qty": 0,
+      "unit_mass_g": 0,
+      "supplier": "Remington Industries or similar",
+      "notes": "Buy qty is calculated from the cage design in Calculators. Price per lb est.",
+      "buy_qty_formula": "cage_wire_lb_roundup"
+    },
+    {
+      "id": "P-18",
+      "item": "Cage frame materials",
+      "subsystem": "Test equipment",
+      "buy_qty": 1,
+      "unit_cost": 60.0,
+      "status": "To source",
+      "link": "",
+      "flight_qty": 0,
+      "unit_mass_g": 0,
+      "supplier": "Local hardware store",
+      "notes": "PVC pipe and fittings, or printed corners with aluminum extrusion. Price est.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-19",
+      "item": "DRV8871 3.6 A motor driver",
+      "subsystem": "Test equipment",
+      "buy_qty": 3,
+      "unit_cost": 7.5,
+      "status": "Candidate",
+      "link": "https://www.adafruit.com/products/3190",
+      "flight_qty": 0,
+      "unit_mass_g": 0,
+      "supplier": "Adafruit",
+      "notes": "One per cage axis. 6.5–45 V, ~2 A default current limit.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-20",
+      "item": "12 V 5 A power supply",
+      "subsystem": "Test equipment",
+      "buy_qty": 1,
+      "unit_cost": 24.95,
+      "status": "Candidate",
+      "link": "https://www.adafruit.com/products/352",
+      "flight_qty": 0,
+      "unit_mass_g": 0,
+      "supplier": "Adafruit",
+      "notes": "Out of stock at Adafruit (Dec 2026). Check against cage power in Calculators.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-21",
+      "item": "LIS3MDL reference magnetometer",
+      "subsystem": "Test equipment",
+      "buy_qty": 1,
+      "unit_cost": 12.5,
+      "status": "Candidate",
+      "link": "https://www.adafruit.com/products/4479",
+      "flight_qty": 0,
+      "unit_mass_g": 0,
+      "supplier": "Adafruit",
+      "notes": "Independent field reference for mapping and checking the cage.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-22",
+      "item": "Raspberry Pi Pico 2 (cage controller)",
+      "subsystem": "Test equipment",
+      "buy_qty": 1,
+      "unit_cost": 5.75,
+      "status": "Candidate",
+      "link": "https://www.sparkfun.com/raspberry-pi-pico-2.html",
+      "flight_qty": 0,
+      "unit_mass_g": 0,
+      "supplier": "SparkFun",
+      "notes": "Plays back the simulated orbit field.",
+      "buy_qty_formula": ""
+    },
+    {
+      "id": "P-23",
+      "item": "Suspension line (Kevlar or braided)",
+      "subsystem": "Test equipment",
+      "buy_qty": 1,
+      "unit_cost": 10.0,
+      "status": "To source",
+      "link": "",
+      "flight_qty": 0,
+      "unit_mass_g": 0,
+      "supplier": "Local / online",
+      "notes": "Thin, low-torsion line; see risk R-02. Price est.",
+      "buy_qty_formula": ""
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IF-01",
+      "from": "EPS",
+      "to": "OBC",
+      "type": "Power",
+      "description": "Regulated 3.3 V supply to the flight computer",
+      "connector": "Header pins / JST-PH",
+      "owner_from": "EPS lead",
+      "owner_to": "OBC / FSW lead",
+      "status": "Open",
+      "icd_link": "",
+      "notes": ""
+    },
+    {
+      "id": "IF-02",
+      "from": "EPS",
+      "to": "ADCS",
+      "type": "Power",
+      "description": "Battery voltage to the torquer drivers (VM)",
+      "connector": "Wire pair",
+      "owner_from": "EPS lead",
+      "owner_to": "ADCS lead",
+      "status": "Open",
+      "icd_link": "",
+      "notes": ""
+    },
+    {
+      "id": "IF-03",
+      "from": "OBC",
+      "to": "ADCS",
+      "type": "Data",
+      "description": "RM3100 magnetometer readings",
+      "connector": "SPI (or I²C)",
+      "owner_from": "OBC / FSW lead",
+      "owner_to": "ADCS lead",
+      "status": "Open",
+      "icd_link": "",
+      "notes": ""
+    },
+    {
+      "id": "IF-04",
+      "from": "OBC",
+      "to": "ADCS",
+      "type": "Data",
+      "description": "LSM6DSOX gyro readings",
+      "connector": "I²C (STEMMA QT)",
+      "owner_from": "OBC / FSW lead",
+      "owner_to": "ADCS lead",
+      "status": "Open",
+      "icd_link": "",
+      "notes": ""
+    },
+    {
+      "id": "IF-05",
+      "from": "OBC",
+      "to": "ADCS",
+      "type": "Data",
+      "description": "Torquer commands to the DRV8833 drivers",
+      "connector": "6 GPIO / PWM (2 per coil)",
+      "owner_from": "OBC / FSW lead",
+      "owner_to": "ADCS lead",
+      "status": "Open",
+      "icd_link": "",
+      "notes": ""
+    },
+    {
+      "id": "IF-06",
+      "from": "OBC",
+      "to": "Comms",
+      "type": "Data",
+      "description": "Telemetry and commands to the RFM95W radio",
+      "connector": "SPI",
+      "owner_from": "OBC / FSW lead",
+      "owner_to": "Comms and ground station lead",
+      "status": "Open",
+      "icd_link": "",
+      "notes": ""
+    },
+    {
+      "id": "IF-07",
+      "from": "OBC",
+      "to": "EPS",
+      "type": "Data",
+      "description": "Battery and torquer current from the INA219 sensors",
+      "connector": "I²C",
+      "owner_from": "OBC / FSW lead",
+      "owner_to": "EPS lead",
+      "status": "Open",
+      "icd_link": "",
+      "notes": ""
+    },
+    {
+      "id": "IF-08",
+      "from": "ADCS",
+      "to": "ADCS",
+      "type": "Magnetic",
+      "description": "Torquer fields at the magnetometer",
+      "connector": "—",
+      "owner_from": "ADCS lead",
+      "owner_to": "ADCS lead",
+      "status": "Open",
+      "icd_link": "",
+      "notes": "Drives requirement FSW-1"
+    },
+    {
+      "id": "IF-09",
+      "from": "Structure",
+      "to": "ADCS",
+      "type": "Mechanical",
+      "description": "Board and coil mounting in the 1U frame",
+      "connector": "Fasteners / printed mounts",
+      "owner_from": "Structures lead",
+      "owner_to": "ADCS lead",
+      "status": "Open",
+      "icd_link": "",
+      "notes": ""
+    },
+    {
+      "id": "IF-10",
+      "from": "Comms",
+      "to": "Ground station",
+      "type": "RF",
+      "description": "915 MHz LoRa link",
+      "connector": "LoRa, SF7 / 125 kHz",
+      "owner_from": "Comms and ground station lead",
+      "owner_to": "Comms and ground station lead",
+      "status": "Open",
+      "icd_link": "",
+      "notes": ""
+    },
+    {
+      "id": "IF-11",
+      "from": "Test equipment",
+      "to": "ADCS",
+      "type": "Magnetic",
+      "description": "Simulated orbit field at the spacecraft",
+      "connector": "—",
+      "owner_from": "Test equipment lead",
+      "owner_to": "ADCS lead",
+      "status": "Open",
+      "icd_link": "",
+      "notes": "Field uniformity is risk R-04"
+    },
+    {
+      "id": "IF-12",
+      "from": "Test equipment",
+      "to": "Structure",
+      "type": "Mechanical",
+      "description": "Suspension attach point at the center of mass",
+      "connector": "—",
+      "owner_from": "Test equipment lead",
+      "owner_to": "Structures lead",
+      "status": "Open",
+      "icd_link": "",
+      "notes": ""
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-01",
+      "risk": "If torquer fields swamp the magnetometer, then the detumble loop can't sense the field.",
+      "subsystem": "ADCS",
+      "likelihood": 4,
+      "consequence": 4,
+      "owner": "ADCS lead",
+      "mitigation": "Blank the torquers before each sample (FSW-1); measure the interference in the cage early.",
+      "status": "Open",
+      "notes": ""
+    },
+    {
+      "id": "R-02",
+      "risk": "If the suspension line's torsion is comparable to the torquer torque, then the detumble demo is inconclusive.",
+      "subsystem": "Test equipment",
+      "likelihood": 3,
+      "consequence": 4,
+      "owner": "Test equipment lead",
+      "mitigation": "Use long, thin, low-torsion line and measure its torsion constant; consider an air bearing later.",
+      "status": "Open",
+      "notes": ""
+    },
+    {
+      "id": "R-03",
+      "risk": "If RM3100 offsets shift at each power cycle, then field readings are biased.",
+      "subsystem": "ADCS",
+      "likelihood": 4,
+      "consequence": 2,
+      "owner": "ADCS lead",
+      "mitigation": "Calibrate at each boot in a known cage field.",
+      "status": "Open",
+      "notes": ""
+    },
+    {
+      "id": "R-04",
+      "risk": "If the cage field isn't uniform over the spacecraft, then test results are misleading.",
+      "subsystem": "Test equipment",
+      "likelihood": 2,
+      "consequence": 3,
+      "owner": "Test equipment lead",
+      "mitigation": "Use square-pair spacing of 0.5445a; map the field with the LIS3MDL before testing.",
+      "status": "Open",
+      "notes": ""
+    },
+    {
+      "id": "R-05",
+      "risk": "If key parts stay out of stock (battery, power supply), then the schedule slips.",
+      "subsystem": "EPS",
+      "likelihood": 3,
+      "consequence": 2,
+      "owner": "Systems lead",
+      "mitigation": "Find alternate suppliers; order long-lead parts and spares early.",
+      "status": "Open",
+      "notes": ""
+    },
+    {
+      "id": "R-06",
+      "risk": "If team availability drops around exams, then reviews slip.",
+      "subsystem": "Systems",
+      "likelihood": 4,
+      "consequence": 3,
+      "owner": "Systems lead",
+      "mitigation": "Schedule reviews outside exam weeks; keep documents current so others can pick up work.",
+      "status": "Open",
+      "notes": ""
+    },
+    {
+      "id": "R-07",
+      "risk": "If a Li-ion cell is shorted or overcharged, then it can catch fire.",
+      "subsystem": "EPS",
+      "likelihood": 2,
+      "consequence": 5,
+      "owner": "EPS lead",
+      "mitigation": "Use protected cells and a fuse; charge only when supervised; store cells in a fire-safe bag.",
+      "status": "Open",
+      "notes": ""
+    }
+  ],
+  "parameters": [
+    {
+      "key": "form_factor_u",
+      "label": "Form factor",
+      "value": 1.0,
+      "unit": "U",
+      "group": "budget",
+      "note": "Input. Sets the mass limit (1U=2 kg, 1.5U=3, 2U=4, 3U=6)",
+      "source_part": ""
+    },
+    {
+      "key": "cost_budget",
+      "label": "Cost budget",
+      "value": 1000.0,
+      "unit": "$",
+      "group": "budget",
+      "note": "Placeholder. Set by the team",
+      "source_part": ""
+    },
+    {
+      "key": "battery_capacity_mah",
+      "label": "Battery capacity",
+      "value": 2200.0,
+      "unit": "mAh",
+      "group": "budget",
+      "note": "From P-07",
+      "source_part": "P-07"
+    },
+    {
+      "key": "battery_voltage_v",
+      "label": "Battery voltage",
+      "value": 3.7,
+      "unit": "V",
+      "group": "budget",
+      "note": "Nominal",
+      "source_part": "P-07"
+    },
+    {
+      "key": "usable_dod",
+      "label": "Usable depth of discharge",
+      "value": 0.8,
+      "unit": "",
+      "group": "budget",
+      "note": "Assumption",
+      "source_part": ""
+    },
+    {
+      "key": "regulator_efficiency",
+      "label": "Regulator efficiency",
+      "value": 0.85,
+      "unit": "",
+      "group": "budget",
+      "note": "Assumption",
+      "source_part": ""
+    },
+    {
+      "key": "lora_throughput_bps",
+      "label": "LoRa throughput",
+      "value": 5470.0,
+      "unit": "bit/s",
+      "group": "budget",
+      "note": "Approx. at SF7 / 125 kHz",
+      "source_part": ""
+    },
+    {
+      "key": "torquer_turns",
+      "label": "Turns, N",
+      "value": 200.0,
+      "unit": "turns",
+      "group": "torquer",
+      "note": "Input",
+      "source_part": ""
+    },
+    {
+      "key": "torquer_side_m",
+      "label": "Coil side length",
+      "value": 0.08,
+      "unit": "m",
+      "group": "torquer",
+      "note": "Input. Square air-core coil on a 1U face",
+      "source_part": ""
+    },
+    {
+      "key": "torquer_wire_ohm_per_m",
+      "label": "Wire resistance",
+      "value": 0.3386,
+      "unit": "Ω/m",
+      "group": "torquer",
+      "note": "30 AWG copper",
+      "source_part": ""
+    },
+    {
+      "key": "torquer_wire_g_per_m",
+      "label": "Wire mass",
+      "value": 0.456,
+      "unit": "g/m",
+      "group": "torquer",
+      "note": "30 AWG copper",
+      "source_part": ""
+    },
+    {
+      "key": "torquer_drive_v",
+      "label": "Drive voltage",
+      "value": 3.7,
+      "unit": "V",
+      "group": "torquer",
+      "note": "Input. Battery nominal; DRV8833 runs on 2.7–10.8 V",
+      "source_part": ""
+    },
+    {
+      "key": "cube_side_m",
+      "label": "Cube side length",
+      "value": 0.1,
+      "unit": "m",
+      "group": "detumble",
+      "note": "1U",
+      "source_part": ""
+    },
+    {
+      "key": "field_ut",
+      "label": "Field strength, B",
+      "value": 40.0,
+      "unit": "µT",
+      "group": "detumble",
+      "note": "Input. LEO-like field set by the cage",
+      "source_part": ""
+    },
+    {
+      "key": "initial_rate_dps",
+      "label": "Initial rate",
+      "value": 10.0,
+      "unit": "deg/s",
+      "group": "detumble",
+      "note": "From MIS-1",
+      "source_part": ""
+    },
+    {
+      "key": "final_rate_dps",
+      "label": "Final rate",
+      "value": 1.0,
+      "unit": "deg/s",
+      "group": "detumble",
+      "note": "From MIS-1",
+      "source_part": ""
+    },
+    {
+      "key": "torquer_duty",
+      "label": "Torquer duty cycle",
+      "value": 0.5,
+      "unit": "",
+      "group": "detumble",
+      "note": "Input. Fraction of time torquers are on (FSW-1 blanking)",
+      "source_part": ""
+    },
+    {
+      "key": "geometry_factor",
+      "label": "Geometry factor",
+      "value": 0.5,
+      "unit": "",
+      "group": "detumble",
+      "note": "Assumption. Average usable fraction of m × B",
+      "source_part": ""
+    },
+    {
+      "key": "cage_side_m",
+      "label": "Coil side length, a",
+      "value": 0.6,
+      "unit": "m",
+      "group": "cage",
+      "note": "Input. Must fit the suspended 1U with room to spin",
+      "source_part": ""
+    },
+    {
+      "key": "cage_turns",
+      "label": "Turns per coil, N",
+      "value": 30.0,
+      "unit": "turns",
+      "group": "cage",
+      "note": "Input",
+      "source_part": ""
+    },
+    {
+      "key": "cage_target_field_ut",
+      "label": "Target field",
+      "value": 100.0,
+      "unit": "µT",
+      "group": "cage",
+      "note": "Input. Enough to cancel Earth's ~45–50 µT and add a LEO-like field",
+      "source_part": ""
+    },
+    {
+      "key": "cage_wire_ohm_per_m",
+      "label": "Wire resistance",
+      "value": 0.02095,
+      "unit": "Ω/m",
+      "group": "cage",
+      "note": "18 AWG copper",
+      "source_part": ""
+    },
+    {
+      "key": "cage_wire_g_per_m",
+      "label": "Wire mass",
+      "value": 7.37,
+      "unit": "g/m",
+      "group": "cage",
+      "note": "18 AWG copper",
+      "source_part": ""
+    },
+    {
+      "key": "min_mass_margin",
+      "label": "Minimum mass margin",
+      "value": 0.2,
+      "unit": "",
+      "group": "threshold",
+      "note": "Warn below this",
+      "source_part": ""
+    },
+    {
+      "key": "min_energy_margin",
+      "label": "Minimum energy margin",
+      "value": 0.2,
+      "unit": "",
+      "group": "threshold",
+      "note": "Warn below this",
+      "source_part": ""
+    },
+    {
+      "key": "torquer_driver_max_a",
+      "label": "Torquer driver limit",
+      "value": 1.2,
+      "unit": "A",
+      "group": "threshold",
+      "note": "DRV8833 per channel",
+      "source_part": "P-03"
+    },
+    {
+      "key": "cage_driver_max_a",
+      "label": "Cage driver limit",
+      "value": 2.0,
+      "unit": "A",
+      "group": "threshold",
+      "note": "DRV8871 default current limit",
+      "source_part": "P-19"
+    },
+    {
+      "key": "cage_supply_max_w",
+      "label": "Cage supply rating",
+      "value": 60.0,
+      "unit": "W",
+      "group": "threshold",
+      "note": "12 V 5 A supply",
+      "source_part": "P-20"
+    }
+  ],
+  "power_loads": [
+    {
+      "component": "Pico 2 flight computer",
+      "subsystem": "OBC",
+      "idle_mw": 80,
+      "detumble_mw": 80,
+      "downlink_mw": 80,
+      "note": "Est.",
+      "formula": ""
+    },
+    {
+      "component": "RM3100 magnetometer",
+      "subsystem": "ADCS",
+      "idle_mw": 1,
+      "detumble_mw": 3,
+      "downlink_mw": 1,
+      "note": "Est.",
+      "formula": ""
+    },
+    {
+      "component": "LSM6DSOX gyro",
+      "subsystem": "ADCS",
+      "idle_mw": 2,
+      "detumble_mw": 2,
+      "downlink_mw": 2,
+      "note": "Est.",
+      "formula": ""
+    },
+    {
+      "component": "Torquers (3 coils)",
+      "subsystem": "ADCS",
+      "idle_mw": 0,
+      "detumble_mw": null,
+      "downlink_mw": 0,
+      "note": "Coil power × duty cycle, from Calculators",
+      "formula": "torquers_detumble"
+    },
+    {
+      "component": "DRV8833 drivers (2)",
+      "subsystem": "ADCS",
+      "idle_mw": 1,
+      "detumble_mw": 2,
+      "downlink_mw": 1,
+      "note": "Est.",
+      "formula": ""
+    },
+    {
+      "component": "RFM95W radio",
+      "subsystem": "Comms",
+      "idle_mw": 100,
+      "detumble_mw": 0,
+      "downlink_mw": 330,
+      "note": "~30 mA receiving, ~100 mA transmitting at 3.3 V; off during detumble",
+      "formula": ""
+    },
+    {
+      "component": "INA219 sensors (2)",
+      "subsystem": "EPS",
+      "idle_mw": 7,
+      "detumble_mw": 7,
+      "downlink_mw": 7,
+      "note": "Est.",
+      "formula": ""
+    }
+  ],
+  "mode_phases": [
+    {
+      "mode": "Idle",
+      "duration_min": 10,
+      "note": "Setup and checkout"
+    },
+    {
+      "mode": "Detumble",
+      "duration_min": 30,
+      "note": "Input. Allows for repeated spins; the ideal estimate is on Calculators"
+    },
+    {
+      "mode": "Downlink",
+      "duration_min": 10,
+      "note": "Send the run's data to the ground station"
+    }
+  ],
+  "data_sources": [
+    {
+      "source": "RM3100 magnetometer",
+      "channels": 3,
+      "bits": 24,
+      "rate_hz": 10,
+      "note": "24-bit result per axis"
+    },
+    {
+      "source": "LSM6DSOX gyro",
+      "channels": 3,
+      "bits": 16,
+      "rate_hz": 10,
+      "note": ""
+    },
+    {
+      "source": "Housekeeping (power, temperatures, mode)",
+      "channels": 8,
+      "bits": 16,
+      "rate_hz": 1,
+      "note": ""
+    }
+  ],
+  "milestones": [
+    {
+      "order": 1,
+      "name": "SRR — System Requirements Review",
+      "review": "SRR",
+      "target_date": null,
+      "entry_criteria": "Mission objective, ConOps and system requirements frozen",
+      "status": "Not started",
+      "notes": ""
+    },
+    {
+      "order": 2,
+      "name": "PDR — Preliminary Design Review",
+      "review": "PDR",
+      "target_date": null,
+      "entry_criteria": "Block diagram, interface documents, budgets and risk list frozen",
+      "status": "Not started",
+      "notes": ""
+    },
+    {
+      "order": 3,
+      "name": "FlatSat demo",
+      "review": "",
+      "target_date": null,
+      "entry_criteria": "All boards wired on the bench running flight software; magnetometer reads the field; torquers respond to commands",
+      "status": "Not started",
+      "notes": ""
+    },
+    {
+      "order": 4,
+      "name": "Cage complete",
+      "review": "",
+      "target_date": null,
+      "entry_criteria": "Helmholtz cage built and its field mapped",
+      "status": "Not started",
+      "notes": ""
+    },
+    {
+      "order": 5,
+      "name": "CDR — Critical Design Review",
+      "review": "CDR",
+      "target_date": null,
+      "entry_criteria": "Schematics, CAD, test plans and verification matrix frozen",
+      "status": "Not started",
+      "notes": ""
+    },
+    {
+      "order": 6,
+      "name": "TRR — Test Readiness Review",
+      "review": "TRR",
+      "target_date": null,
+      "entry_criteria": "Flight unit built; test procedures written and reviewed",
+      "status": "Not started",
+      "notes": ""
+    },
+    {
+      "order": 7,
+      "name": "Detumble demo",
+      "review": "",
+      "target_date": null,
+      "entry_criteria": "MIS-1 verified in the cage",
+      "status": "Not started",
+      "notes": ""
+    }
+  ],
+  "software_tools": [
+    {
+      "phase": "Mission design",
+      "tool": "GMAT",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Orbit design, eclipse times, ground station passes",
+      "notes": ""
+    },
+    {
+      "phase": "Mission design",
+      "tool": "Python + Skyfield/Orekit",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Quick orbit and access calculations",
+      "notes": ""
+    },
+    {
+      "phase": "Mission design",
+      "tool": "STK",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Check license",
+      "purpose": "Coverage and access analysis",
+      "notes": "Ansys owns STK; confirm the academic license covers it"
+    },
+    {
+      "phase": "Mission design",
+      "tool": "NASA DAS",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Orbital debris / deorbit compliance",
+      "notes": "Needed for the FCC deorbit showing (only if the satellite flies)"
+    },
+    {
+      "phase": "Systems engineering",
+      "tool": "GitHub",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Version control, issues, project boards",
+      "notes": ""
+    },
+    {
+      "phase": "Systems engineering",
+      "tool": "Capella",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "MBSE modeling",
+      "notes": "Optional"
+    },
+    {
+      "phase": "Systems engineering",
+      "tool": "Budget spreadsheets",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Mass, power, and link budgets",
+      "notes": "This workbook's Budgets tab"
+    },
+    {
+      "phase": "Systems engineering",
+      "tool": "Overleaf",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Design reviews and documentation",
+      "notes": ""
+    },
+    {
+      "phase": "Mechanical",
+      "tool": "Onshape / Fusion 360",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "CAD",
+      "notes": "Free for education"
+    },
+    {
+      "phase": "Mechanical",
+      "tool": "SolidWorks",
+      "owner": "",
+      "status": "Not started",
+      "cost": "School license",
+      "purpose": "CAD (alternative)",
+      "notes": "Use if UNF licenses it"
+    },
+    {
+      "phase": "Mechanical",
+      "tool": "Ansys Mechanical",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Ansys",
+      "purpose": "Modal, random vibration, quasi-static launch loads",
+      "notes": "Launch providers expect credible vibe analysis"
+    },
+    {
+      "phase": "Mechanical",
+      "tool": "CalculiX",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "FEA fallback",
+      "notes": ""
+    },
+    {
+      "phase": "Thermal",
+      "tool": "Ansys Mechanical / Icepak",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Ansys",
+      "purpose": "Component and board-level thermal",
+      "notes": ""
+    },
+    {
+      "phase": "Thermal",
+      "tool": "Python lumped-node model",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Orbital heat loads (sun, albedo, Earth IR)",
+      "notes": "Feed eclipse data from GMAT"
+    },
+    {
+      "phase": "Electrical",
+      "tool": "KiCad",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Schematics and PCB layout",
+      "notes": ""
+    },
+    {
+      "phase": "Electrical",
+      "tool": "LTspice / ngspice",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Circuit simulation, esp. power system",
+      "notes": ""
+    },
+    {
+      "phase": "RF / comms",
+      "tool": "4nec2",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Wire or tape-measure deployable antennas",
+      "notes": ""
+    },
+    {
+      "phase": "RF / comms",
+      "tool": "Ansys HFSS",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Ansys",
+      "purpose": "Patch or complex antennas",
+      "notes": ""
+    },
+    {
+      "phase": "RF / comms",
+      "tool": "Link budget (Python/spreadsheet)",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Link margin analysis",
+      "notes": ""
+    },
+    {
+      "phase": "ADCS / GNC",
+      "tool": "Basilisk",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Attitude dynamics and control simulation",
+      "notes": "CU Boulder. Use it to simulate the detumble before testing"
+    },
+    {
+      "phase": "ADCS / GNC",
+      "tool": "NASA 42",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Attitude simulation (alternative)",
+      "notes": ""
+    },
+    {
+      "phase": "ADCS / GNC",
+      "tool": "MATLAB/Simulink",
+      "owner": "",
+      "status": "Not started",
+      "cost": "School license",
+      "purpose": "Control design",
+      "notes": "Python works if no license"
+    },
+    {
+      "phase": "Flight software",
+      "tool": "F Prime",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Flight software framework",
+      "notes": "JPL; usually easier for student teams"
+    },
+    {
+      "phase": "Flight software",
+      "tool": "NASA cFS",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Flight software framework (alternative)",
+      "notes": ""
+    },
+    {
+      "phase": "Flight software",
+      "tool": "FreeRTOS / Zephyr",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "RTOS",
+      "notes": ""
+    },
+    {
+      "phase": "Flight software",
+      "tool": "ARM GCC + VS Code",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Toolchain and IDE",
+      "notes": ""
+    },
+    {
+      "phase": "Flight software",
+      "tool": "GitHub Actions",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Automated builds and tests",
+      "notes": ""
+    },
+    {
+      "phase": "Ground segment",
+      "tool": "SatNOGS",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Global open ground station network",
+      "notes": "Only if the satellite flies"
+    },
+    {
+      "phase": "Ground segment",
+      "tool": "GNU Radio + SDR",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Your own ground station",
+      "notes": ""
+    },
+    {
+      "phase": "Ground segment",
+      "tool": "Gpredict",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Pass tracking",
+      "notes": ""
+    },
+    {
+      "phase": "Ground segment",
+      "tool": "YAMCS / Open MCT",
+      "owner": "",
+      "status": "Not started",
+      "cost": "Free",
+      "purpose": "Mission control and telemetry displays",
+      "notes": ""
+    }
+  ],
+  "resources": [
+    {
+      "title": "Klapaucius-V1 repo",
+      "url": "https://github.com/DGadapee00/Klapaucius-V1",
+      "use_for": "Code, documents, and the requirements register",
+      "type": "Project"
+    },
+    {
+      "title": "SE playbook",
+      "url": "https://github.com/DGadapee00/Klapaucius-V1/blob/main/docs/SE-PLAYBOOK.md",
+      "use_for": "One-page process: reviews, change control, what to read",
+      "type": "Project"
+    },
+    {
+      "title": "Requirements guide",
+      "url": "https://github.com/DGadapee00/Klapaucius-V1/blob/main/docs/requirements/README.md",
+      "use_for": "How to write and track requirements",
+      "type": "Project"
+    },
+    {
+      "title": "CubeSat Software Stack sheet",
+      "url": "https://claude.ai/artifact/9wvecHn5bqGYvgFxUoHjWH",
+      "use_for": "The original software tracker (also on the Software tab)",
+      "type": "Project"
+    },
+    {
+      "title": "NASA Systems Engineering Handbook",
+      "url": "https://ntrs.nasa.gov/citations/20170001761",
+      "use_for": "Reference; read only the sections listed in the playbook",
+      "type": "Reference"
+    },
+    {
+      "title": "Expanded Guidance for NASA SE, Vol. 1",
+      "url": "https://ntrs.nasa.gov/citations/20170007238",
+      "use_for": "Interface documents (section 6.3.2) and deeper guidance",
+      "type": "Reference"
+    },
+    {
+      "title": "CubeSat Design Specification Rev 14.1",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf",
+      "use_for": "Dimensions, mass limits, inhibits",
+      "type": "Standard"
+    },
+    {
+      "title": "Quad-Mag RM3100 paper (2022)",
+      "url": "https://gi.copernicus.org/articles/11/375/2022/",
+      "use_for": "RM3100 noise, calibration, temperature drift",
+      "type": "Paper"
+    },
+    {
+      "title": "RM3100 radiation paper (2020)",
+      "url": "https://gi.copernicus.org/articles/9/499/2020/gi-9-499-2020.pdf",
+      "use_for": "RM3100 radiation tolerance",
+      "type": "Paper"
+    },
+    {
+      "title": "RM3100 user manual",
+      "url": "https://www.manualsdir.com/manuals/373154/pni-rm3100-sensor-suite.html",
+      "use_for": "Registers, cycle counts, wiring",
+      "type": "Datasheet"
+    },
+    {
+      "title": "DRV8833 guide",
+      "url": "https://learn.adafruit.com/adafruit-drv8833-dc-stepper-motor-driver-breakout-board",
+      "use_for": "Driving the torquers",
+      "type": "Guide"
+    },
+    {
+      "title": "LSM6DSOX guide",
+      "url": "https://learn.adafruit.com/lsm6dsox-and-ism330dhc-6-dof-imu?view=all",
+      "use_for": "Reading the gyro",
+      "type": "Guide"
+    },
+    {
+      "title": "INA219 guide",
+      "url": "https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout/overview",
+      "use_for": "Measuring current for the power budget",
+      "type": "Guide"
+    },
+    {
+      "title": "bq24074 charger guide",
+      "url": "https://learn.adafruit.com/adafruit-bq24074-universal-usb-dc-solar-charger-breakout/overview",
+      "use_for": "Battery charging",
+      "type": "Guide"
+    },
+    {
+      "title": "SPICEsat slosh paper",
+      "url": "https://arxiv.org/html/2412.20659v1",
+      "use_for": "The slosh experiment idea, for a later project",
+      "type": "Paper"
+    }
+  ],
+  "links": [
+    {
+      "kind": "implements",
+      "source": "P-07",
+      "target": "IF-01"
+    },
+    {
+      "kind": "implements",
+      "source": "P-07",
+      "target": "IF-02"
+    },
+    {
+      "kind": "implements",
+      "source": "P-09",
+      "target": "IF-01"
+    },
+    {
+      "kind": "implements",
+      "source": "P-03",
+      "target": "IF-02"
+    },
+    {
+      "kind": "implements",
+      "source": "P-03",
+      "target": "IF-05"
+    },
+    {
+      "kind": "implements",
+      "source": "P-01",
+      "target": "IF-03"
+    },
+    {
+      "kind": "implements",
+      "source": "P-02",
+      "target": "IF-04"
+    },
+    {
+      "kind": "implements",
+      "source": "P-06",
+      "target": "IF-01"
+    },
+    {
+      "kind": "implements",
+      "source": "P-06",
+      "target": "IF-03"
+    },
+    {
+      "kind": "implements",
+      "source": "P-06",
+      "target": "IF-04"
+    },
+    {
+      "kind": "implements",
+      "source": "P-06",
+      "target": "IF-05"
+    },
+    {
+      "kind": "implements",
+      "source": "P-06",
+      "target": "IF-06"
+    },
+    {
+      "kind": "implements",
+      "source": "P-06",
+      "target": "IF-07"
+    },
+    {
+      "kind": "implements",
+      "source": "P-10",
+      "target": "IF-07"
+    },
+    {
+      "kind": "implements",
+      "source": "P-11",
+      "target": "IF-06"
+    },
+    {
+      "kind": "implements",
+      "source": "P-11",
+      "target": "IF-10"
+    },
+    {
+      "kind": "implements",
+      "source": "P-15",
+      "target": "IF-10"
+    },
+    {
+      "kind": "implements",
+      "source": "P-05",
+      "target": "IF-05"
+    },
+    {
+      "kind": "implements",
+      "source": "P-05",
+      "target": "IF-08"
+    },
+    {
+      "kind": "implements",
+      "source": "P-12",
+      "target": "IF-09"
+    },
+    {
+      "kind": "implements",
+      "source": "P-12",
+      "target": "IF-12"
+    },
+    {
+      "kind": "implements",
+      "source": "P-17",
+      "target": "IF-11"
+    },
+    {
+      "kind": "implements",
+      "source": "P-18",
+      "target": "IF-11"
+    },
+    {
+      "kind": "implements",
+      "source": "P-19",
+      "target": "IF-11"
+    },
+    {
+      "kind": "implements",
+      "source": "P-22",
+      "target": "IF-11"
+    },
+    {
+      "kind": "implements",
+      "source": "P-23",
+      "target": "IF-12"
+    },
+    {
+      "kind": "satisfies",
+      "source": "P-01",
+      "target": "SYS-F1"
+    },
+    {
+      "kind": "satisfies",
+      "source": "P-01",
+      "target": "SYS-P1"
+    },
+    {
+      "kind": "satisfies",
+      "source": "P-03",
+      "target": "SYS-F2"
+    },
+    {
+      "kind": "satisfies",
+      "source": "P-03",
+      "target": "SYS-P2"
+    },
+    {
+      "kind": "satisfies",
+      "source": "P-05",
+      "target": "SYS-F2"
+    },
+    {
+      "kind": "satisfies",
+      "source": "P-05",
+      "target": "SYS-P2"
+    },
+    {
+      "kind": "satisfies",
+      "source": "P-07",
+      "target": "EPS-1"
+    },
+    {
+      "kind": "satisfies",
+      "source": "P-08",
+      "target": "EPS-1"
+    },
+    {
+      "kind": "satisfies",
+      "source": "P-09",
+      "target": "EPS-1"
+    },
+    {
+      "kind": "affects",
+      "source": "P-07",
+      "target": "R-05"
+    },
+    {
+      "kind": "affects",
+      "source": "P-20",
+      "target": "R-05"
+    },
+    {
+      "kind": "affects",
+      "source": "P-07",
+      "target": "R-07"
+    },
+    {
+      "kind": "constrains",
+      "source": "IF-08",
+      "target": "FSW-1"
+    },
+    {
+      "kind": "mitigates",
+      "source": "FSW-1",
+      "target": "R-01"
+    },
+    {
+      "kind": "affects",
+      "source": "IF-11",
+      "target": "R-04"
+    },
+    {
+      "kind": "affects",
+      "source": "P-23",
+      "target": "R-02"
+    },
+    {
+      "kind": "affects",
+      "source": "P-15",
+      "target": "P-11"
+    }
+  ]
+}
