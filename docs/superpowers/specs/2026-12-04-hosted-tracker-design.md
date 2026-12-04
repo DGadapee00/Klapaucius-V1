@@ -45,6 +45,7 @@ The playbook's rules (freezing, change requests, sign-offs, needs-review flags) 
 - **The allowlist is unverified.** GitHub sign-in needs the server to reach `github.com` and `api.github.com`, and that is not confirmed. The first step of the build is a check the user runs from a PythonAnywhere console. If it fails, the user asks PythonAnywhere to add GitHub to the allowlist, and nothing else proceeds until it is resolved.
 - **Account access:** the session cannot reach the user's PythonAnywhere account or the repo's settings. The user does those steps from a written guide.
 - **Stack:** the existing stack (Django 5.2, SQLite, pytest). New dependency: `django-allauth`, with its GitHub provider and whatever it needs. Nothing else new.
+- **`main` is not protected:** checked 2026-12-04, with no branch protection and no rulesets. The sync workflow declares `contents: write` itself. `HOSTING.md` says where to look (Settings → Actions → General → Workflow permissions) if GitHub refuses the push.
 - **Workflow pushes:** a workflow that pushes with `GITHUB_TOKEN` does not trigger other workflows' `push` events. Dispatching a workflow (`workflow_dispatch`) does work.
 
 ## Approaches considered
@@ -84,6 +85,7 @@ The playbook's rules (freezing, change requests, sign-offs, needs-review flags) 
   - People holding the **Systems lead** role add, edit and deactivate members on the Team page.
   - Bootstrapping: a management command `add_member <login> --name "…" --role "Systems lead"` creates the first members from the PythonAnywhere console.
 - The existing Role list stays. The Team page shows which members hold each role.
+- *Builder's call, settled:* when hosted, a role's "Name" field (`Role.person`) is filled in automatically from the active members who hold it, comma-separated, and can't be typed. This keeps `roles.csv` and the public Pages copy showing who can actually sign. Locally it stays free text.
 
 ### Identity and the audit trail
 
@@ -104,6 +106,10 @@ The playbook's rules (freezing, change requests, sign-offs, needs-review flags) 
   - Until then the page shows which side is waiting.
   - When one member holds both owner roles, they sign twice, once per role.
   - Locally (`TRACKER_AUTH=none`), today's single form with two typed names stays.
+  - *Builder's call, settled:*
+    - An owner can **Approve** or **Reject**. A Reject is recorded and the interface stays Open.
+    - If a controlled field of the interface changes while one side has signed, that earlier sign-off is marked **superseded**: a new timestamp field, never deleted. It is shown struck through with "the interface changed after this sign-off", and that side must sign again.
+    - Sign-offs can't be withdrawn. An edit or a Reject is the way to undo agreement.
 
 ### Everyone edits everything
 
@@ -119,6 +125,10 @@ The playbook's rules (freezing, change requests, sign-offs, needs-review flags) 
 - Every edit form, both the full form and quick edit, carries the version of the item it was opened from, taken from the item's last-change time.
 - If the item has changed since the form was opened, the save is refused with "Someone else changed P-07 while you were editing (Avery, 2 minutes ago). Your changes weren't saved: reload to see theirs." It also offers a link that reopens the edit.
 - Both modes do this, because two browser tabs can collide locally too.
+- *Builder's call, settled:*
+  - When hosted, a save without a version is refused, like a stale one.
+  - Locally, a missing version skips the check. This keeps hand-built test requests and the existing tests working.
+  - Every form the app renders carries the version in both modes.
 
 ### Getting data into the repo (GitHub pulls)
 
