@@ -107,3 +107,11 @@ table.calc td, table.calc th { padding: 4px 8px; border-bottom: 1px solid var(--
 table.calc tr.total td { font-weight: 600; border-top: 2px solid var(--line); }
 ul.tree, ul.tree ul { list-style: none; padding-left: 18px; margin: 0; }
 ul.tree li { padding: 2px 0; }
+
+/* Workflow pages */
+tr.error-row td { background: #fdecea; }
+input.invalid { border-color: #c0392b; outline: 1px solid #c0392b; }
+form.filters { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
+form.form p { margin: .5rem 0; }
+form.form textarea, form.form input[name=title] { max-width: 100%; }
+.pager { display: flex; gap: 1rem; align-items: center; }

@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+{% block title %}Needs review{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Needs review</h1>
+  <form method="get" class="inline"><label>Owner <select name="role" onchange="this.form.submit()"><option value="">Everyone</option>{% for r in roles %}<option{% if r == role %} selected{% endif %}>{{ r }}</option>{% endfor %}</select></label></form>
+</div>
+<p class="hint">Each item below is linked to something that changed. Check it still holds, edit it if not, then clear the flag with a short note.</p>
+{% for r in rows %}
+<section class="panel flags">
+  <h2>{% if r.url %}<a href="{{ r.url }}">{{ r.ref }}</a>{% else %}{{ r.ref }}{% endif %} <small class="muted">{{ r.owner }}</small></h2>
+  <ul>{% for f in r.flags %}<li><span class="flag-dot">●</span> {{ f.message }} <span class="muted">from {{ f.source_ref }} · {{ f.created|date:"Y-m-d H:i" }}</span>
+    <form method="post" action="/review/{{ f.pk }}/clear/" class="inline">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><input name="note" placeholder="Note (optional)"> <button class="small">Clear</button></form></li>{% endfor %}</ul>
+</section>
+{% empty %}<p class="muted">Nothing waiting for review{% if role %} for {{ role }}{% endif %}.</p>{% endfor %}
+{% endblock %}

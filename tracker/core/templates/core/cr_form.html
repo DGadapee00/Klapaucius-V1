@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}
+{% block title %}New change request{% endblock %}
+{% block content %}
+<h1><a class="crumb" href="/cr/">Change requests</a> / New</h1>
+{% if errors %}<div class="errors">{% for e in errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+<form method="post" class="panel form">{% csrf_token %}
+  <p><label>Title<br><input name="title" value="{{ data.title }}" size="60" required></label></p>
+  <p><label>Reason (why the change is needed)<br><textarea name="reason" rows="4" cols="70">{{ data.reason }}</textarea></label></p>
+  <p><label>Affected items, one per line (e.g. <code>interface:IF-02</code>; a new item's planned ID is fine)<br><textarea name="refs" rows="5" cols="40">{{ data.refs }}</textarea></label></p>
+  <p><button>Create draft</button></p>
+</form>
+{% endblock %}

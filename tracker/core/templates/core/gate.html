@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% block title %}{{ review }} gate{% endblock %}
+{% block content %}
+<h1><a class="crumb" href="/schedule/">Schedule</a> / Gate check for {{ review }}</h1>
+<p class="hint">Freezing {{ review }} locks {{ count }} item(s). Each line below must be fixed (then reload this page) or waived with a reason. Waivers are kept with the baseline.</p>
+<form method="post">{% csrf_token %}
+<table class="history">
+  <thead><tr><th>Item</th><th>Issue</th><th>Severity</th><th>Waiver reason</th></tr></thead>
+  <tbody>{% for r in rows %}<tr{% if r.missing %} class="error-row"{% endif %}><td class="nowrap">{% if r.url %}<a href="{{ r.url }}">{{ r.b.ref }}</a>{% else %}{{ r.b.ref }}{% endif %}</td>
+    <td>{{ r.b.message }}</td><td>{{ r.b.severity }}</td>
+    <td><input name="waiver:{{ r.b.key }}" value="{{ r.waiver }}" size="40"{% if r.missing %} class="invalid"{% endif %}></td></tr>
+  {% empty %}<tr><td colspan="4" class="muted">Nothing blocking: ready to freeze.</td></tr>{% endfor %}</tbody>
+</table>
+<p><button onclick="return confirm('Freeze {{ review }}? Frozen items then change only through change requests.');">Freeze for {{ review }}</button></p>
+</form>
+{% endblock %}

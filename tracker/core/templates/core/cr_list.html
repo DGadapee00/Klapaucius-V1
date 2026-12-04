@@ -1,0 +1,11 @@
+{% extends "core/base.html" %}
+{% block title %}Change requests{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Change requests</h1><a class="button" href="/cr/new/">New change request</a></div>
+<p class="hint">Frozen items change only through an approved change request: Draft → Submitted → Approved (all required sign-offs) → Implemented.</p>
+<div class="table-wrap"><table class="items">
+  <thead><tr><th>ID</th><th>Title</th><th>State</th><th>Affected items</th><th>Required sign-offs</th><th>Created</th></tr></thead>
+  <tbody>{% for cr in crs %}<tr><td class="id-cell"><a href="/cr/{{ cr.code }}/">{{ cr.code }}</a></td><td>{{ cr.title }}</td><td><span class="tag st-{{ cr.state|lower }}">{{ cr.state }}</span></td><td>{{ cr.affected_refs|join:", " }}</td><td>{{ cr.required_roles|join:", " }}</td><td class="nowrap">{{ cr.created|date:"Y-m-d" }}</td></tr>
+  {% empty %}<tr><td colspan="6" class="muted">No change requests yet.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

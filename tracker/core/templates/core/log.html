@@ -1,0 +1,24 @@
+{% extends "core/base.html" %}
+{% block title %}Change log{% endblock %}
+{% block content %}
+<h1>Change log</h1>
+<form method="get" class="panel filters">
+  <label>Kind <select name="kind"><option value="">All</option>{% for k in kinds %}<option{% if k == filters.kind %} selected{% endif %}>{{ k }}</option>{% endfor %}</select></label>
+  <label>Subsystem <select name="subsystem"><option value="">All</option>{% for s in subsystems %}<option{% if s == filters.subsystem %} selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
+  <label>Since <input type="date" name="since" value="{{ filters.since }}"></label>
+  <label>Change request <input name="cr" value="{{ filters.cr }}" size="8" placeholder="CR-001"></label>
+  <button class="small">Filter</button> <a href="/log/">Clear</a>
+</form>
+<table class="history">
+  <thead><tr><th>When</th><th>Who</th><th>Item</th><th>What</th><th>Changes</th><th>Reason</th><th>CR</th></tr></thead>
+  <tbody>{% for row in rows %}<tr><td class="nowrap">{{ row.e.timestamp|date:"Y-m-d H:i" }}</td><td>{{ row.e.operator }}</td>
+    <td class="nowrap">{% if row.url %}<a href="{{ row.url }}">{{ row.e.ref }}</a>{% else %}{{ row.e.ref }}{% endif %}</td><td>{{ row.e.action }}</td>
+    <td class="changes">{% for name, pair in row.e.changes.items %}<div><b>{{ name }}</b>: {% if pair.0 is not None %}{{ pair.0 }} → {% endif %}{{ pair.1 }}</div>{% endfor %}</td>
+    <td>{{ row.e.reason }}</td><td>{% if row.e.change_request %}<a href="/cr/{{ row.e.change_request.code }}/">{{ row.e.change_request.code }}</a>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="7" class="muted">No changes match.</td></tr>{% endfor %}</tbody>
+</table>
+{% if page.has_other_pages %}<p class="pager">
+  {% if page.has_previous %}<a href="?{{ query }}&amp;page={{ page.previous_page_number }}">← Newer</a>{% endif %}
+  Page {{ page.number }} of {{ page.paginator.num_pages }}
+  {% if page.has_next %}<a href="?{{ query }}&amp;page={{ page.next_page_number }}">Older →</a>{% endif %}</p>{% endif %}
+{% endblock %}

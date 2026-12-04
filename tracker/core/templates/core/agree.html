@@ -1,0 +1,13 @@
+{% extends "core/base.html" %}
+{% block title %}Agree {{ iface.code }}{% endblock %}
+{% block content %}
+<h1><a class="crumb" href="/interfaces/">Interfaces</a> / <a class="crumb" href="/interfaces/{{ iface.pk }}/">{{ iface.code }}</a> / Agree</h1>
+<p>{{ iface.from_subsystem.name }} → {{ iface.to_subsystem.name }} · {{ iface.type }} · {{ iface.description }}</p>
+<p class="hint">Both owners sign. Once Agreed, the interface's definition changes only through a change request.</p>
+{% if errors %}<div class="errors">{% for e in errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+<form method="post" class="panel form">{% csrf_token %}
+  <p><label>{{ iface.owner_from.name }} (signing) <input name="person_from" value="{{ data.person_from }}" required></label></p>
+  <p><label>{{ iface.owner_to.name }} (signing) <input name="person_to" value="{{ data.person_to }}" required></label></p>
+  <p><button>Agree {{ iface.code }}</button></p>
+</form>
+{% endblock %}
