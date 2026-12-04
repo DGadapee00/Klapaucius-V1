@@ -2,13 +2,13 @@
 {% block title %}Change log{% endblock %}
 {% block content %}
 <h1>Change log</h1>
-<form method="get" class="panel filters">
+{% if not read_only %}<form method="get" class="panel filters">
   <label>Kind <select name="kind"><option value="">All</option>{% for k in kinds %}<option{% if k == filters.kind %} selected{% endif %}>{{ k }}</option>{% endfor %}</select></label>
   <label>Subsystem <select name="subsystem"><option value="">All</option>{% for s in subsystems %}<option{% if s == filters.subsystem %} selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
   <label>Since <input type="date" name="since" value="{{ filters.since }}"></label>
   <label>Change request <input name="cr" value="{{ filters.cr }}" size="8" placeholder="CR-001"></label>
   <button class="small">Filter</button> <a href="/log/">Clear</a>
-</form>
+</form>{% endif %}
 <table class="history">
   <thead><tr><th>When</th><th>Who</th><th>Item</th><th>What</th><th>Changes</th><th>Reason</th><th>CR</th></tr></thead>
   <tbody>{% for row in rows %}<tr><td class="nowrap">{{ row.e.timestamp|date:"Y-m-d H:i" }}</td><td>{{ row.e.operator }}</td>

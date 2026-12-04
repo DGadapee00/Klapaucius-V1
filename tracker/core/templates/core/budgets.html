@@ -2,7 +2,7 @@
 {% block title %}Budgets{% endblock %}
 {% block content %}
 <h1>Budgets</h1>
-<p class="hint">Inputs are editable in place (click a row). Totals recalculate from Parts, Calculators and these inputs.</p>
+{% if not read_only %}<p class="hint">Inputs are editable in place (click a row). Totals recalculate from Parts, Calculators and these inputs.</p>{% endif %}
 
 <section class="panel"><h2>Inputs</h2>{% with t=inputs %}{% include "core/partials/table.html" %}{% endwith %}
   <p class="note">Mass limit: {{ mass_total.limit }} g (CubeSat Design Specification Rev 14.1 typical maximum for the form factor).</p></section>

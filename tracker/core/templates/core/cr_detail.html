@@ -2,21 +2,21 @@
 {% block title %}{{ cr.code }}{% endblock %}
 {% block content %}
 <div class="page-head"><h1><a class="crumb" href="/cr/">Change requests</a> / {{ cr.code }} <span class="tag st-{{ cr.state|lower }}">{{ cr.state }}</span></h1>
-  {% if cr.state == "Draft" %}<form method="post" action="/cr/{{ cr.code }}/submit/" class="inline">{% csrf_token %}<button>Submit for sign-off</button></form>{% endif %}
-  {% if cr.state == "Approved" %}<form method="post" action="/cr/{{ cr.code }}/implement/" class="inline" onsubmit="return confirm('Mark {{ cr.code }} implemented? Edits under it will close.');">{% csrf_token %}<button>Mark implemented</button></form>{% endif %}
+  {% if not read_only %}{% if cr.state == "Draft" %}<form method="post" action="/cr/{{ cr.code }}/submit/" class="inline">{% csrf_token %}<button>Submit for sign-off</button></form>{% endif %}{% endif %}
+  {% if not read_only %}{% if cr.state == "Approved" %}<form method="post" action="/cr/{{ cr.code }}/implement/" class="inline" onsubmit="return confirm('Mark {{ cr.code }} implemented? Edits under it will close.');">{% csrf_token %}<button>Mark implemented</button></form>{% endif %}{% endif %}
 </div>
 <div class="two-col">
 <section class="panel"><h2>{{ cr.title }}</h2>
   <p>{{ cr.reason|linebreaksbr }}</p>
   <h3>Affected items</h3>
   <ul>{% for a in affected %}<li>{% if a.url %}<a href="{{ a.url }}">{{ a.ref }}</a>{% else %}{{ a.ref }} <span class="muted">(new item)</span>{% endif %}
-    {% if a.edit_url %} — <a class="button small" href="{{ a.edit_url }}">{% if a.exists %}Edit under {{ cr.code }}{% else %}Add under {{ cr.code }}{% endif %}</a>{% endif %}</li>{% endfor %}</ul>
-  {% if cr.state == "Approved" %}<p class="note">Edits made through these buttons are recorded against {{ cr.code }}. Mark it implemented when they're done.</p>{% endif %}
+    {% if a.edit_url and not read_only %} — <a class="button small" href="{{ a.edit_url }}">{% if a.exists %}Edit under {{ cr.code }}{% else %}Add under {{ cr.code }}{% endif %}</a>{% endif %}</li>{% endfor %}</ul>
+  {% if cr.state == "Approved" and not read_only %}<p class="note">Edits made through these buttons are recorded against {{ cr.code }}. Mark it implemented when they're done.</p>{% endif %}
 </section>
 <section class="panel"><h2>Sign-offs</h2>
   {% if roles %}<table class="fields">{% for r in roles %}<tr><th>{{ r.name }}</th><td>{% if r.signoff %}{{ r.signoff.decision }} — {{ r.signoff.person }} <span class="muted">{{ r.signoff.date|date:"Y-m-d" }}</span>{% if r.signoff.comment %}<br><span class="muted">{{ r.signoff.comment }}</span>{% endif %}{% else %}<span class="muted">waiting</span>{% endif %}</td></tr>{% endfor %}</table>
   {% else %}<p class="muted">Worked out when the change request is submitted.</p>{% endif %}
-  {% if cr.state == "Submitted" and unsigned %}
+  {% if cr.state == "Submitted" and unsigned and not read_only %}
   <form method="post" action="/cr/{{ cr.code }}/sign/" class="form">{% csrf_token %}
     <p><select name="role">{% for r in unsigned %}<option>{{ r }}</option>{% endfor %}</select>
       <input name="person" placeholder="Name of the person signing" required>

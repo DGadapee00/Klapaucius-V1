@@ -2,7 +2,7 @@
 {% block title %}Calculators{% endblock %}
 {% block content %}
 <h1>Calculators</h1>
-<p class="hint">Click an input row to change it; outputs, budgets and the dashboard update together.</p>
+{% if not read_only %}<p class="hint">Click an input row to change it; outputs, budgets and the dashboard update together.</p>{% endif %}
 {% for s in sections %}
 <section class="panel"><h2>{{ s.title }}</h2>
   <h3>Inputs</h3>{% with t=s.inputs %}{% include "core/partials/table.html" %}{% endwith %}

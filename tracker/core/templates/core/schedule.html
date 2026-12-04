@@ -1,11 +1,11 @@
 {% extends "core/base.html" %}
 {% block title %}Schedule{% endblock %}
 {% block content %}
-<div class="page-head"><h1>Schedule</h1><a class="button secondary" href="/milestones/new/">Add milestone</a></div>
+<div class="page-head"><h1>Schedule</h1>{% if not read_only %}<a class="button secondary" href="/milestones/new/">Add milestone</a>{% endif %}</div>
 <section class="panel">{% with t=table %}{% include "core/partials/table.html" %}{% endwith %}</section>
 <section class="panel"><h2>Review gates</h2>
-  <p class="hint">A gate check lists what the review would freeze that isn't ready. Fix each item or waive it with a reason, then freeze.</p>
-  {% for g in gate_links %}<p><a class="button" href="/schedule/gate/{{ g.review }}/">Gate check / Freeze for {{ g.review }}</a> <span class="muted">{{ g.name }}</span></p>{% empty %}<p class="muted">Every review with something to freeze is frozen.</p>{% endfor %}
+  {% if not read_only %}<p class="hint">A gate check lists what the review would freeze that isn't ready. Fix each item or waive it with a reason, then freeze.</p>
+  {% for g in gate_links %}<p><a class="button" href="/schedule/gate/{{ g.review }}/">Gate check / Freeze for {{ g.review }}</a> <span class="muted">{{ g.name }}</span></p>{% empty %}<p class="muted">Every review with something to freeze is frozen.</p>{% endfor %}{% endif %}
   {% if baselines %}<h3>Baselines</h3><ul>{% for b in baselines %}<li>{{ b.review }} frozen {{ b.created|date:"Y-m-d" }} by {{ b.operator }} — {{ b.snapshot|length }} item(s){% if b.waivers %}, {{ b.waivers|length }} waiver(s){% endif %}</li>{% endfor %}</ul>{% endif %}
 </section>
 {% endblock %}

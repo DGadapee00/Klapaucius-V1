@@ -3,11 +3,12 @@
 {% block content %}
 <div class="page-head">
   <h1>{{ spec.plural }}</h1>
+  {% if spec.slug == "requirements" %}<a href="/requirements/tree/">Tree view</a>{% elif spec.slug == "parts" %}<a href="/parts/bom/">Bill of materials</a>{% elif spec.slug == "interfaces" %}<a href="/interfaces/n2/">N² diagram</a>{% elif spec.slug == "risks" %}<a href="/risks/grid/">Risk grid</a>{% endif %}
   <input class="filter" type="search" placeholder="Filter rows…" data-filter-table="items">
-  <a class="button" href="/{{ spec.slug }}/new/">Add {{ spec.label|lower }}</a>
+  {% if not read_only %}<a class="button" href="/{{ spec.slug }}/new/">Add {{ spec.label|lower }}</a>{% endif %}
 </div>
 {% if filters %}<p class="note">Filtered by {% for k, v in filters.items %}{{ k }} = {{ v }}{% if not forloop.last %}, {% endif %}{% endfor %} · <a href="/{{ spec.slug }}/">show all</a></p>{% endif %}
-<p class="hint">Click a row to edit it in place; Enter saves, Esc cancels. Open an item with its ID.</p>
+{% if not read_only %}<p class="hint">Click a row to edit it in place; Enter saves, Esc cancels. Open an item with its ID.</p>{% endif %}
 <div class="table-wrap">
 <table class="items sortable" id="items">
   <thead><tr><th class="lock-col"></th>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>

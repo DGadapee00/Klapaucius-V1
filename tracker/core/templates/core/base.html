@@ -26,14 +26,15 @@
     <a href="/cr/">Change requests</a>
     <a href="/log/">Change log</a>
   </nav>
-  <form class="operator" method="post" action="/operator/">
+  {% if not read_only %}<form class="operator" method="post" action="/operator/">
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ request.get_full_path }}">
     <label>Working as <input name="name" value="{{ operator }}" list="role-names" size="14"></label>
     <datalist id="role-names">{% for r in role_names %}<option value="{{ r }}">{% endfor %}</datalist>
-  </form>
+  </form>{% endif %}
 </header>
 <main>
+  {% if read_only %}<p class="ro-banner">Read-only copy · data as of {{ data_as_of|default:"—" }} · to make changes, use the tracker app (see tracker/README.md).</p>{% endif %}
   {% if messages %}<ul class="messages">{% for msg in messages %}<li class="{{ msg.tags }}">{{ msg }}</li>{% endfor %}</ul>{% endif %}
   {% block content %}{% endblock %}
 </main>

@@ -154,3 +154,9 @@ def test_detail_pages_render(seeded, client, slug):
 def test_list_links_render_as_anchors(seeded, client):
     body = client.get("/parts/").content.decode()
     assert '<a href="https://www.adafruit.com/products/4438" target="_blank" rel="noopener">link</a>' in body
+
+
+def test_list_pages_link_their_views(seeded, client):
+    for slug, view in (("requirements", "/requirements/tree/"), ("parts", "/parts/bom/"),
+                       ("interfaces", "/interfaces/n2/"), ("risks", "/risks/grid/")):
+        assert f'href="{view}"' in client.get(f"/{slug}/").content.decode(), slug

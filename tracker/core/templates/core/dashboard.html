@@ -22,8 +22,8 @@
   <section class="panel" id="open-crs">
     <h2>Open change requests ({{ open_crs|length }})</h2>
     <ul>{% for cr in open_crs %}<li><a href="/cr/{{ cr.code }}/">{{ cr.code }}</a> {{ cr.title }} <span class="tag st-{{ cr.state|lower }}">{{ cr.state }}</span></li>{% empty %}<li class="muted">None open.</li>{% endfor %}</ul>
-    <p><a href="/cr/new/">Start a change request</a></p>
+    {% if not read_only %}<p><a href="/cr/new/">Start a change request</a></p>{% endif %}
   </section>
 </div>
-<p class="note">Last snapshot: {% if snapshot_age is None %}never — run <code>python manage.py snapshot</code> and commit.{% else %}{{ snapshot_age|floatformat:0 }} day{{ snapshot_age|floatformat:0|pluralize }} ago.{% endif %}</p>
+{% if not read_only %}<p class="note">Last snapshot: {% if snapshot_age is None %}never — run <code>python manage.py snapshot</code> and commit.{% else %}{{ snapshot_age|floatformat:0 }} day{{ snapshot_age|floatformat:0|pluralize }} ago.{% endif %}</p>{% endif %}
 {% endblock %}
