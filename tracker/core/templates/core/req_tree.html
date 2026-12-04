@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+{% block title %}Requirements tree{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Requirements tree</h1><a href="/requirements/">Table view</a></div>
+<div class="panel">
+{% for n in nodes %}
+  <div style="padding-left: {{ n.indent }}px" class="tree-node">
+    <a href="{{ n.url }}">{{ n.req.code }}</a>
+    <span class="tag st-{{ n.req.status|lower }}">{{ n.req.status }}</span>
+    <span class="muted">{{ n.req.type }}</span> — {{ n.req.text }}
+    {% if n.also %}<span class="muted">(also under {{ n.also|join:", " }})</span>{% endif %}
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "core/base.html" %}
+{% block title %}Budgets{% endblock %}
+{% block content %}
+<h1>Budgets</h1>
+<p class="hint">Inputs are editable in place (click a row). Totals recalculate from Parts, Calculators and these inputs.</p>
+
+<section class="panel"><h2>Inputs</h2>{% with t=inputs %}{% include "core/partials/table.html" %}{% endwith %}
+  <p class="note">Mass limit: {{ mass_total.limit }} g (CubeSat Design Specification Rev 14.1 typical maximum for the form factor).</p></section>
+
+<section class="panel"><h2>Mass budget</h2>
+  <table class="calc"><thead><tr><th>Subsystem</th><th>Allocation (g)</th><th>Current estimate (g)</th><th>Margin (g)</th><th>Margin (%)</th></tr></thead>
+  <tbody>{% for r in mass_rows %}<tr><td><a href="/subsystems/{{ r.sub.pk }}/">{{ r.name }}</a>{% if r.sub.allocation_frozen %} 🔒{% endif %}</td><td>{{ r.allocation }}</td><td>{{ r.estimate }}</td><td>{{ r.margin }}</td><td>{{ r.pct }}</td></tr>{% endfor %}
+  <tr class="total"><td>Total</td><td>{{ mass_total.allocation }}</td><td>{{ mass_total.estimate }}</td><td>{{ mass_total.margin }}</td><td>{{ mass_total.pct }}</td></tr>
+  <tr><td>Unallocated reserve</td><td>{{ mass_total.reserve }}</td><td></td><td></td><td>{{ mass_total.reserve_pct }}</td></tr></tbody></table>
+  <p class="note">Edit an allocation on the subsystem's page. Estimates come from Parts.</p></section>
+
+<section class="panel"><h2>Power budget by mode (mW)</h2>{% with t=loads %}{% include "core/partials/table.html" %}{% endwith %}
+  <table class="calc"><thead><tr><th></th><th>Idle</th><th>Detumble</th><th>Downlink</th></tr></thead><tbody>
+  <tr><td>Load subtotal</td><td>{{ power_totals.subtotal.Idle }}</td><td>{{ power_totals.subtotal.Detumble }}</td><td>{{ power_totals.subtotal.Downlink }}</td></tr>
+  <tr><td>Conversion losses</td><td>{{ power_totals.losses.Idle }}</td><td>{{ power_totals.losses.Detumble }}</td><td>{{ power_totals.losses.Downlink }}</td></tr>
+  <tr class="total"><td>Total from battery</td><td>{{ power_totals.battery.Idle }}</td><td>{{ power_totals.battery.Detumble }}</td><td>{{ power_totals.battery.Downlink }}</td></tr></tbody></table></section>
+
+<section class="panel"><h2>Energy per demo run</h2>{% with t=phases_table %}{% include "core/partials/table.html" %}{% endwith %}
+  <table class="calc"><thead><tr><th>Mode</th><th>Duration (min)</th><th>Power (mW)</th><th>Energy (mWh)</th></tr></thead><tbody>
+  {% for p in phases %}<tr><td>{{ p.mode }}</td><td>{{ p.duration }}</td><td>{{ p.power }}</td><td>{{ p.energy }}</td></tr>{% endfor %}
+  <tr class="total"><td>Total per run</td><td>{{ energy.minutes }}</td><td></td><td>{{ energy.total }}</td></tr>
+  <tr><td>Usable battery energy</td><td></td><td></td><td>{{ energy.usable }} mWh</td></tr>
+  <tr><td>Energy margin</td><td></td><td></td><td>{{ energy.margin }}</td></tr>
+  <tr><td>Runs per charge</td><td></td><td></td><td>{{ energy.runs }}</td></tr></tbody></table></section>
+
+<section class="panel"><h2>Data budget</h2>{% with t=data_table %}{% include "core/partials/table.html" %}{% endwith %}
+  <table class="calc"><tbody>
+  <tr><td>Total data rate</td><td>{{ data.rate }} bit/s</td></tr>
+  <tr><td>Data per detumble run</td><td>{{ data.kb }} kB</td></tr>
+  <tr><td>LoRa throughput</td><td>{{ data.lora }} bit/s (approx. at SF7 / 125 kHz)</td></tr>
+  <tr><td>Time to downlink one run</td><td>{{ data.downlink }} min</td></tr></tbody></table></section>
+
+<section class="panel"><h2>Cost budget by subsystem</h2>
+  <table class="calc"><thead><tr><th>Subsystem</th><th>Cost ($)</th><th>Share of total</th></tr></thead><tbody>
+  {% for r in cost_rows %}<tr><td>{{ r.name }}</td><td>{{ r.cost }}</td><td>{{ r.share }}</td></tr>{% endfor %}
+  <tr class="total"><td>Total</td><td>{{ cost.total }}</td><td></td></tr>
+  <tr><td>Budget</td><td>{{ cost.budget }}</td><td></td></tr>
+  <tr><td>Remaining</td><td>{{ cost.remaining }}</td><td></td></tr></tbody></table></section>
+{% endblock %}

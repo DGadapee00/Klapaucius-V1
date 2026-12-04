@@ -1,0 +1,9 @@
+{% extends "core/base.html" %}
+{% block title %}Risk grid{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Risk grid</h1><a href="/risks/">Risk list</a></div>
+<div class="panel"><table class="grid">
+  <thead><tr><th>Likelihood ↓ / Consequence →</th>{% for c in "12345" %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for row in grid %}<tr><th>{{ row.likelihood }}</th>{% for cell in row.cells %}<td class="{{ cell.css }}">{% for code, url, status in cell.items %}<a href="{{ url }}">{{ code }}</a>{% if status == "Closed" %} <span class="muted">(closed)</span>{% endif %}<br>{% endfor %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

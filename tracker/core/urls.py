@@ -1,8 +1,15 @@
 from django.urls import path
 
-from .views import items
+from .views import budgets, items, pages
 
 urlpatterns = [
+    path("", pages.dashboard, name="dashboard"),
+    path("requirements/tree/", pages.requirements_tree, name="req-tree"),
+    path("parts/bom/", pages.bom, name="bom"),
+    path("interfaces/n2/", pages.n2, name="n2"),
+    path("risks/grid/", pages.risk_grid, name="risk-grid"),
+    path("budgets/", budgets.budgets, name="budgets"),
+    path("calculators/", budgets.calculators, name="calculators"),
     path("operator/", items.operator_view, name="operator"),
     path("links/<int:link_id>/remove/", items.link_remove_view, name="link-remove"),
     path("<slug:slug>/", items.list_view, name="list"),

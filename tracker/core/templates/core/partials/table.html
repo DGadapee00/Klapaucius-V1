@@ -1,0 +1,4 @@
+<div class="table-wrap"><table class="items">
+  <thead><tr><th class="lock-col"></th>{% for c in t.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+  <tbody>{% with spec=t.spec %}{% for row in t.rows %}{% include "core/partials/row.html" %}{% endfor %}{% endwith %}</tbody>
+</table></div>

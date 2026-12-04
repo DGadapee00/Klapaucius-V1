@@ -1,0 +1,29 @@
+{% extends "core/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Klapaucius V1 — Project Dashboard</h1>
+{% if objective %}<p class="objective">{{ objective.text }}</p>{% endif %}
+{% for row in tiles %}
+<div class="tiles">{% for label, value in row %}<div class="tile"><div class="label">{{ label }}</div><div class="value">{{ value }}</div></div>{% endfor %}</div>
+{% endfor %}
+<div class="three-col">
+  <section class="panel flags" id="needs-review">
+    <h2>Needs review ({{ review|length }})</h2>
+    {% for r in review %}
+      <div><a href="{{ r.url }}"><strong>{{ r.ref }}</strong></a>
+        <ul>{% for f in r.flags %}<li>← {{ f.message }}</li>{% endfor %}</ul></div>
+    {% empty %}<p class="muted">Nothing waiting for review.</p>{% endfor %}
+    {% if review %}<p><a href="/review/">Open the review list</a></p>{% endif %}
+  </section>
+  <section class="panel warn" id="rule-warnings">
+    <h2>Rule warnings ({{ warnings|length }})</h2>
+    <ul>{% for x in warnings %}<li><span class="kind">{{ x.w.kind }}</span> {% if x.url %}<a href="{{ x.url }}">{{ x.w.message }}</a>{% else %}{{ x.w.message }}{% endif %}</li>{% empty %}<li class="muted">No warnings.</li>{% endfor %}</ul>
+  </section>
+  <section class="panel" id="open-crs">
+    <h2>Open change requests ({{ open_crs|length }})</h2>
+    <ul>{% for cr in open_crs %}<li><a href="/cr/{{ cr.code }}/">{{ cr.code }}</a> {{ cr.title }} <span class="tag st-{{ cr.state|lower }}">{{ cr.state }}</span></li>{% empty %}<li class="muted">None open.</li>{% endfor %}</ul>
+    <p><a href="/cr/new/">Start a change request</a></p>
+  </section>
+</div>
+<p class="note">Last snapshot: {% if snapshot_age is None %}never — run <code>python manage.py snapshot</code> and commit.{% else %}{{ snapshot_age|floatformat:0 }} day{{ snapshot_age|floatformat:0|pluralize }} ago.{% endif %}</p>
+{% endblock %}

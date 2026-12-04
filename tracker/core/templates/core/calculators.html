@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% block title %}Calculators{% endblock %}
+{% block content %}
+<h1>Calculators</h1>
+<p class="hint">Click an input row to change it; outputs, budgets and the dashboard update together.</p>
+{% for s in sections %}
+<section class="panel"><h2>{{ s.title }}</h2>
+  <h3>Inputs</h3>{% with t=s.inputs %}{% include "core/partials/table.html" %}{% endwith %}
+  <h3>Outputs</h3>
+  <table class="calc"><thead><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Notes</th></tr></thead>
+  <tbody>{% for o in s.outputs %}<tr><td>{{ o.label }}</td><td class="num">{{ o.value }}</td><td>{{ o.unit }}</td><td class="muted">{{ o.note }}</td></tr>{% endfor %}</tbody></table>
+</section>
+{% endfor %}
+<section class="panel"><h2>Warning thresholds</h2><p class="note">The dashboard warns when a figure crosses one of these.</p>
+{% with t=thresholds %}{% include "core/partials/table.html" %}{% endwith %}</section>
+{% endblock %}

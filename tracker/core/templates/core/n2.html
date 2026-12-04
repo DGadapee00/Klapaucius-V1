@@ -1,0 +1,10 @@
+{% extends "core/base.html" %}
+{% block title %}N² diagram{% endblock %}
+{% block content %}
+<div class="page-head"><h1>N² diagram</h1><a href="/interfaces/">Interface list</a></div>
+<p class="note">Number of interfaces; row = from, column = to. Click a count to see them.</p>
+<div class="panel"><table class="grid">
+  <thead><tr><th>From \ To</th>{% for n in names %}<th>{{ n }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for r in rows %}<tr><th>{{ r.name }}</th>{% for c in r.cells %}<td>{% if c.count %}<a href="{{ c.url }}">{{ c.count }}</a>{% else %}<span class="muted">·</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

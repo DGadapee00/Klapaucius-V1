@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Bill of materials{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Bill of materials</h1><a href="/parts/">Table view</a></div>
+{% for g in groups %}
+<section class="panel">
+  <h2><a href="/subsystems/{{ g.subsystem.pk }}/">{{ g.subsystem.name }}</a> {% if not g.subsystem.is_flight %}<span class="muted">(not flight hardware)</span>{% endif %}</h2>
+  <table class="calc">
+    <thead><tr><th>ID</th><th>Item</th><th>Status</th><th>Buy qty</th><th>Total cost ($)</th><th>Flight qty</th><th>Flight mass (g)</th></tr></thead>
+    <tbody>{% for r in g.rows %}<tr><td><a href="{{ r.url }}">{{ r.part.code }}</a></td><td>{{ r.part.item }}</td><td class="st-{{ r.part.status|lower|cut:' ' }}">{{ r.part.status }}</td><td>{{ r.buy_qty|default_if_none:"—" }}</td><td>{{ r.cost|floatformat:2 }}</td><td>{{ r.part.flight_qty }}</td><td>{{ r.mass|floatformat:"-1" }}</td></tr>{% endfor %}
+    <tr class="total"><td colspan="4">Subtotal</td><td>{{ g.cost|floatformat:2 }}</td><td></td><td>{{ g.mass|floatformat:"-1" }}</td></tr></tbody>
+  </table>
+</section>
+{% endfor %}
+{% endblock %}
