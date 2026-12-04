@@ -286,6 +286,7 @@ This task is done by the user, not in code.
      - Run the sync workflow once.
   9. Set a monthly calendar reminder to click "Run until 1 month from today" on the Web tab.
   10. Cutover rules: edit only online from now on, and don't push local snapshots.
+  11. Optional: pin the tracker in a Microsoft Teams channel. In the channel, click **+**, choose **Website**, and paste the hosted address (or the Pages address for read-only).
 - [ ] **Step 2:** Write `update.sh`:
   - Use `set -euo pipefail`.
   - Run `git pull --ff-only`, `pip install -r requirements.txt`, `pytest -q` (abort on failure), `migrate`, `collectstatic --noinput`, then `touch` the WSGI file path given in `$TRACKER_WSGI`.
