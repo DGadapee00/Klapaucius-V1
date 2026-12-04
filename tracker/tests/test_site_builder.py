@@ -25,9 +25,40 @@ def test_page_path():
 
     assert page_path("/") == ""
     assert page_path("/parts/") == "parts"
-    assert (page_path("/interfaces/?from_subsystem=Test equipment&to_subsystem=ADCS")
-            == "interfaces/q/from_subsystem-test-equipment--to_subsystem-adcs")
-    assert page_path("/log/?page=2") == "log/q/page-2"
+    assert page_path("/interfaces/?from_subsystem=Test equipment&to_subsystem=ADCS").startswith(
+        "interfaces/q/from_subsystem-test-equipment--to_subsystem-adcs-")
+    assert page_path("/log/?page=2").startswith("log/q/page-2-")
+    assert page_path("/log/?page=1") == "log"
+
+
+def test_page_path_distinct_queries_never_collide():
+    from core.site_builder import page_path
+
+    urls = ["/interfaces/?from_subsystem=EPS", "/interfaces/?from_subsystem=Eps",
+            "/interfaces/?from_subsystem=OBC / FSW", "/interfaces/?from_subsystem=OBC-FSW",
+            "/interfaces/?from_subsystem=Тест", "/interfaces/?from_subsystem=Структура"]
+    assert len({page_path(u) for u in urls}) == len(urls)
+
+
+def test_skipped_link_fails_the_build():
+    import pytest
+    from core.site_builder import SiteBuildError, rewrite_page
+
+    with pytest.raises(SiteBuildError):
+        rewrite_page("/parts/1/", '<a class="button" href="/parts/1/edit/">Edit</a>', BASE)
+
+
+def test_refuses_to_replace_a_folder_that_isnt_a_site(seeded, tmp_path):
+    import pytest
+    from core.site_builder import SiteBuildError, build_site
+
+    (tmp_path / "db.sqlite3").write_text("precious")
+    with pytest.raises(SiteBuildError):
+        build_site(tmp_path, BASE)
+    assert (tmp_path / "db.sqlite3").read_text() == "precious"
+    out = tmp_path / "site"
+    build_site(out, BASE)
+    build_site(out, BASE)  # a previous build can be replaced
 
 
 def test_site_has_core_pages(seeded, tmp_path):
@@ -62,16 +93,20 @@ def test_every_internal_link_resolves(seeded, tmp_path):
 def test_n2_filtered_page_written(seeded, tmp_path):
     out = _build(tmp_path)
     n2 = (out / "interfaces" / "n2" / "index.html").read_text()
-    link = BASE + "interfaces/q/from_subsystem-obc--to_subsystem-adcs/"
-    assert link in n2
-    page = (out / "interfaces" / "q" / "from_subsystem-obc--to_subsystem-adcs" / "index.html").read_text()
+    from core.site_builder import page_path
+
+    rel = page_path("/interfaces/?from_subsystem=OBC&to_subsystem=ADCS")
+    assert BASE + rel + "/" in n2
+    page = (out / rel / "index.html").read_text()
     assert "IF-03" in page and "IF-01" not in page
 
 
 def test_log_pagination(seeded, tmp_path):
     assert ChangeEntry.objects.count() > 100
     out = _build(tmp_path)
-    assert (out / "log" / "q" / "page-2" / "index.html").exists()
+    from core.site_builder import page_path
+
+    assert (out / page_path("/log/?page=2") / "index.html").exists()
 
 
 def test_read_only_refuses_post(seeded, client):

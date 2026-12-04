@@ -1,9 +1,10 @@
 """Render the tracker as a static, read-only website (for GitHub Pages)."""
+import hashlib
 import html
 import re
 import shutil
 from pathlib import Path
-from urllib.parse import parse_qsl, urljoin, urlsplit
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit
 
 from django.test import Client, override_settings
 from django.utils.text import slugify
@@ -12,6 +13,7 @@ STATIC_DIR = Path(__file__).parent / "static"
 SKIP = ("/edit/", "/new/", "/agree/", "/gate/", "/operator/", "/links/", "/clear/", "/submit/", "/sign/",
         "/implement/", "/delete/", "/evidence/", "/admin/")
 ATTR = re.compile(r'(href|src|action)="([^"]*)"')
+MARKER = ".tracker-site"  # marks a folder build_site wrote, so it may be replaced
 
 
 class SiteBuildError(Exception):
@@ -26,7 +28,10 @@ def page_path(url):
     if pairs == [("page", "1")]:
         pairs = []
     if pairs:
-        q = "--".join(f"{slugify(k)}-{slugify(v)}" for k, v in pairs)
+        readable = "--".join(f"{slugify(k)}-{slugify(v)}" for k, v in pairs)
+        # The slug is for people; the hash keeps distinct queries apart ("EPS"/"Eps", non-ASCII names).
+        digest = hashlib.sha1(urlencode(pairs).encode("utf-8")).hexdigest()[:8]
+        q = f"{readable}-{digest}"
         path = f"{path}/q/{q}" if path else f"q/{q}"
     return path
 
@@ -50,6 +55,38 @@ def _site_url(base, url):
     path = page_path(url)
     fragment = urlsplit(url).fragment
     return base + (path + "/" if path else "") + (f"#{fragment}" if fragment else "")
+
+
+def rewrite_page(url, text, base):
+    """Point every link in a rendered page at its place on the static site.
+    A link to an editing page means a template leaked an editing control: fail the build."""
+    leaks = []
+
+    def rewrite(match):
+        attr, raw = match.groups()
+        kind, target = _classify(url, raw)
+        if kind == "static":
+            return f'{attr}="{base}{target[1:]}"'
+        if kind == "page":
+            return f'{attr}="{html.escape(_site_url(base, target))}"'
+        if kind == "skip":
+            leaks.append(target)
+        return match.group(0)
+
+    out = ATTR.sub(rewrite, text)
+    if leaks:
+        raise SiteBuildError(f"{url} still links to editing pages in read-only mode: {', '.join(sorted(set(leaks)))}")
+    return out
+
+
+def _prepare(out_dir):
+    if out_dir.exists():
+        if any(out_dir.iterdir()) and not (out_dir / MARKER).exists():
+            raise SiteBuildError(f"{out_dir} isn't empty and wasn't written by build_site; "
+                                 "choose an empty or new folder (it is replaced on every build).")
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True)
+    (out_dir / MARKER).write_text("Written by manage.py build_site; replaced on every build.\n")
 
 
 def build_site(out_dir, base="/"):
@@ -78,24 +115,13 @@ def build_site(out_dir, base="/"):
     if failures:
         raise SiteBuildError("Pages linked from the site didn't render: " + "; ".join(failures))
 
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
+    rendered = {page_path(url): rewrite_page(url, text, base) for url, text in pages.items()}
+    _prepare(out_dir)
     written = []
-    for url, text in pages.items():
-        def rewrite(match, current=url):
-            attr, raw = match.groups()
-            kind, target = _classify(current, raw)
-            if kind == "static":
-                return f'{attr}="{base}{target[1:]}"'
-            if kind == "page":
-                return f'{attr}="{html.escape(_site_url(base, target))}"'
-            if kind == "skip":
-                return f'{attr}="#"'
-            return match.group(0)
-
-        path = out_dir / page_path(url) / "index.html"
+    for rel, text in rendered.items():
+        path = out_dir / rel / "index.html"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(ATTR.sub(rewrite, text), encoding="utf-8")
+        path.write_text(text, encoding="utf-8")
         written.append(path)
     shutil.copytree(STATIC_DIR, out_dir / "static")
     (out_dir / "404.html").write_text(
