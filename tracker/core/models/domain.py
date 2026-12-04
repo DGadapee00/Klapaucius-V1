@@ -1,4 +1,5 @@
 """Project items: team, subsystems, mission, requirements, parts, interfaces, risks, schedule."""
+from django.core.exceptions import ValidationError
 from django.db import models
 
 from .base import TrackedModel, choices
@@ -47,6 +48,18 @@ class Subsystem(TrackedModel):
     class Meta:
         ordering = ["id"]
 
+    def check_dependents(self):
+        from .budgets import PowerLoad
+
+        users = (
+            [p.code for p in self.part_set.filter(deleted=False)]
+            + [i.code for i in Interface.objects.filter(models.Q(from_subsystem=self) | models.Q(to_subsystem=self))]
+            + [r.code for r in self.risk_set.filter(deleted=False)]
+            + [pl.component for pl in PowerLoad.objects.filter(subsystem=self)]
+        )
+        if users:
+            raise ValidationError(f"Can't delete {self.name}: used by {', '.join(users)}")
+
     def prefixes(self):
         return [p.strip() for p in self.req_prefixes.split(",") if p.strip()]
 
@@ -88,6 +101,36 @@ class Requirement(TrackedModel):
 
     class Meta:
         ordering = ["id"]
+
+    def clean(self):
+        from ..rules import parent_codes, shall_count, valid_code
+
+        errors = {}
+        if self.code and not valid_code(self.code):
+            errors["code"] = "IDs follow the scheme in docs/requirements/README.md (MO-, MIS-, SYS-F/SYS-P, or a subsystem prefix)."
+        parents = parent_codes(self)
+        missing = [c for c in parents if not Requirement.objects.filter(code=c).exists()]
+        if missing:
+            errors["traced_from"] = f"No such requirement: {', '.join(missing)}"
+        elif self.type != "Objective" and not parents:
+            errors["traced_from"] = "Every requirement except an Objective needs a parent."
+        if self.type != "Objective" and self.text and shall_count(self.text) == 0:
+            errors["text"] = "A requirement is one \"shall\" statement."
+        if self.type == "Derived" and not self.rationale.strip():
+            errors["rationale"] = "A Derived requirement's rationale names the design choice it comes from."
+        if self.status != "Draft" and self.type != "Objective" and not self.verification_method:
+            errors["verification_method"] = "Choose a verification method before leaving Draft."
+        if self.status == "Verified" and (not self.pk or not self.evidence.filter(deleted=False).exists()):
+            errors["status"] = "Attach evidence before marking a requirement Verified."
+        if errors:
+            raise ValidationError(errors)
+
+    def check_dependents(self):
+        from ..rules import parent_codes
+
+        children = [r.code for r in Requirement.objects.exclude(pk=self.pk) if self.code in parent_codes(r)]
+        if children:
+            raise ValidationError(f"Can't delete {self.code}: traced from by {', '.join(children)}")
 
     def subsystem_name(self):
         best, best_len = None, -1
