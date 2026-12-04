@@ -48,6 +48,15 @@ class Subsystem(TrackedModel):
     class Meta:
         ordering = ["id"]
 
+    def is_frozen(self):
+        return self.allocation_frozen
+
+    def controlled_fields(self):
+        return ("mass_allocation_g",)
+
+    def unfreezes(self, old):
+        return old.allocation_frozen and not self.allocation_frozen
+
     def check_dependents(self):
         from .budgets import PowerLoad
 
@@ -83,6 +92,15 @@ class MissionItem(TrackedModel):
 
     def owner_role_name(self):
         return "Systems lead"
+
+    def is_frozen(self):
+        return self.frozen
+
+    def controlled_fields(self):
+        return ("label", "description")
+
+    def unfreezes(self, old):
+        return old.frozen and not self.frozen
 
 
 class Requirement(TrackedModel):
@@ -126,6 +144,18 @@ class Requirement(TrackedModel):
             errors["status"] = "Attach evidence before marking a requirement Verified."
         if errors:
             raise ValidationError(errors)
+
+    def is_frozen(self):
+        return self.status in ("Frozen", "Verified")
+
+    def controlled_fields(self):
+        fields = ("code", "text", "type", "traced_from", "rationale", "owner")
+        if self.verification_frozen:
+            fields += ("verification_method", "verification_level", "verification_lead")
+        return fields
+
+    def unfreezes(self, old):
+        return (old.is_frozen() and self.status == "Draft") or (old.verification_frozen and not self.verification_frozen)
 
     def check_dependents(self):
         from ..rules import parent_codes
@@ -203,6 +233,16 @@ class Interface(TrackedModel):
 
     def subsystem_name(self):
         return self.from_subsystem.name
+
+    def is_frozen(self):
+        return self.status in ("Agreed", "Changed")
+
+    def controlled_fields(self):
+        return ("code", "from_subsystem", "to_subsystem", "type", "description", "connector",
+                "owner_from", "owner_to", "icd_link")
+
+    def unfreezes(self, old):
+        return old.is_frozen() and self.status == "Open"
 
 
 class Risk(TrackedModel):

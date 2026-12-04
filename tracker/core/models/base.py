@@ -100,11 +100,34 @@ class TrackedModel(models.Model):
                 changes[f.name] = [before, new]
         return changes
 
+    def unfreezes(self, old):
+        """True when this save would take a frozen item back to an editable state."""
+        return False
+
     def guard(self, old, diff):
-        """Refuse edits a freeze forbids. Filled in by change control."""
+        """Refuse edits a freeze forbids unless an Approved change request lists the item."""
+        from ..control import category_frozen, edit_allowed
+
+        if old is None:
+            if category_frozen(type(self), self) and not edit_allowed(self):
+                raise FrozenError(self.ref, ["new item"], message=(
+                    f"{self.ref} would be added after its baseline was frozen; "
+                    "it needs an Approved change request that lists it."))
+            return
+        if not old.is_frozen():
+            return
+        touched = [f for f in diff if f in old.controlled_fields()]
+        if self.unfreezes(old):
+            touched.append("status")
+        if touched and not edit_allowed(self):
+            raise FrozenError(self.ref, touched)
 
     def guard_delete(self):
-        """Refuse deletes a freeze forbids. Filled in by change control."""
+        from ..control import category_frozen, edit_allowed
+
+        if (self.is_frozen() or category_frozen(type(self), self)) and not edit_allowed(self):
+            raise FrozenError(self.ref, ["deleted"], message=(
+                f"{self.ref} is frozen; deleting it needs an Approved change request that lists it."))
 
     def check_dependents(self):
         """Refuse a delete that would leave other items dangling."""

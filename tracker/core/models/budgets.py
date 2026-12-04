@@ -22,6 +22,15 @@ class Parameter(TrackedModel):
     class Meta:
         ordering = ["id"]
 
+    def is_frozen(self):
+        return self.frozen
+
+    def controlled_fields(self):
+        return ("key", "value", "unit")
+
+    def unfreezes(self, old):
+        return old.frozen and not self.frozen
+
     def subsystem_name(self):
         return self.source_part.subsystem.name if self.source_part_id else None
 
@@ -41,6 +50,15 @@ class PowerLoad(TrackedModel):
     class Meta:
         ordering = ["id"]
 
+    def is_frozen(self):
+        return self.frozen
+
+    def controlled_fields(self):
+        return ("component", "subsystem", "idle_mw", "detumble_mw", "downlink_mw", "formula")
+
+    def unfreezes(self, old):
+        return old.frozen and not self.frozen
+
     def subsystem_name(self):
         return self.subsystem.name
 
@@ -57,6 +75,15 @@ class ModePhase(TrackedModel):
     class Meta:
         ordering = ["order", "id"]
 
+    def is_frozen(self):
+        return self.frozen
+
+    def controlled_fields(self):
+        return ("mode", "duration_min")
+
+    def unfreezes(self, old):
+        return old.frozen and not self.frozen
+
 
 class DataSource(TrackedModel):
     KIND, CODE_FIELD = "datasource", "source"
@@ -70,3 +97,12 @@ class DataSource(TrackedModel):
 
     class Meta:
         ordering = ["id"]
+
+    def is_frozen(self):
+        return self.frozen
+
+    def controlled_fields(self):
+        return ("source", "channels", "bits", "rate_hz")
+
+    def unfreezes(self, old):
+        return old.frozen and not self.frozen

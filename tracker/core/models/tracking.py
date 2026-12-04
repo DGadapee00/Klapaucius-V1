@@ -11,6 +11,8 @@ class ChangeEntry(models.Model):
     action = models.CharField(max_length=10, choices=ACTIONS)
     changes = models.JSONField(default=dict, blank=True)
     reason = models.TextField(blank=True)
+    change_request = models.ForeignKey("core.ChangeRequest", models.SET_NULL, null=True, blank=True,
+                                       related_name="entries")
 
     class Meta:
         ordering = ["-timestamp", "-id"]
