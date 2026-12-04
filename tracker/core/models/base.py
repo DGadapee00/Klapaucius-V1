@@ -110,7 +110,10 @@ class TrackedModel(models.Model):
         """Refuse a delete that would leave other items dangling."""
 
     def after_change(self, old, diff, entry):
-        """Ripple to linked items. Filled in by the ripple module."""
+        """Flag every directly linked item when a significant field changed."""
+        from ..ripple import on_change
+
+        on_change(self, old, diff, entry)
 
     def save(self, *args, action=None, **kwargs):
         from .tracking import ChangeEntry

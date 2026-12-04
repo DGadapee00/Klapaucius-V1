@@ -9,6 +9,7 @@ PARAM_GROUPS = choices("budget", "torquer", "detumble", "cage", "threshold")
 
 class Parameter(TrackedModel):
     KIND, CODE_FIELD = "parameter", "key"
+    SIGNIFICANT_FIELDS = ("value",)
     key = models.CharField("Key", max_length=50, unique=True)
     label = models.CharField("Parameter", max_length=100)
     value = models.FloatField("Value")
@@ -27,6 +28,7 @@ class Parameter(TrackedModel):
 
 class PowerLoad(TrackedModel):
     KIND, CODE_FIELD = "powerload", "component"
+    SIGNIFICANT_FIELDS = ("idle_mw", "detumble_mw", "downlink_mw")
     component = models.CharField("Component", max_length=100, unique=True)
     subsystem = models.ForeignKey(Subsystem, models.PROTECT, verbose_name="Subsystem")
     idle_mw = models.FloatField("Idle (mW)", default=0)
@@ -45,6 +47,7 @@ class PowerLoad(TrackedModel):
 
 class ModePhase(TrackedModel):
     KIND, CODE_FIELD = "modephase", "mode"
+    SIGNIFICANT_FIELDS = ("duration_min",)
     mode = models.CharField("Mode", max_length=50, unique=True)
     order = models.IntegerField(default=0)
     duration_min = models.FloatField("Duration (min)")
@@ -57,6 +60,7 @@ class ModePhase(TrackedModel):
 
 class DataSource(TrackedModel):
     KIND, CODE_FIELD = "datasource", "source"
+    SIGNIFICANT_FIELDS = ("channels", "bits", "rate_hz")
     source = models.CharField("Source", max_length=100, unique=True)
     channels = models.IntegerField("Channels")
     bits = models.IntegerField("Bits per sample")

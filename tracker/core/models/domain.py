@@ -69,6 +69,7 @@ class Subsystem(TrackedModel):
 
 class MissionItem(TrackedModel):
     KIND, CODE_FIELD = "mission", "label"
+    SIGNIFICANT_FIELDS = ("description",)
     order = models.IntegerField(default=0)
     label = models.CharField("Item", max_length=100, unique=True)
     description = models.TextField("Description", blank=True)
@@ -86,6 +87,7 @@ class MissionItem(TrackedModel):
 
 class Requirement(TrackedModel):
     KIND, CODE_FIELD = "requirement", "code"
+    SIGNIFICANT_FIELDS = ("text", "type", "traced_from", "status", "verification_method")
     code = models.CharField("ID", max_length=30, unique=True)
     traced_from = models.CharField("Traced from", max_length=200, blank=True)
     type = models.CharField("Type", max_length=20, choices=REQ_TYPES)
@@ -160,6 +162,7 @@ class Evidence(TrackedModel):
 
 class Part(TrackedModel):
     KIND, CODE_FIELD = "part", "code"
+    SIGNIFICANT_FIELDS = ("item", "subsystem", "buy_qty", "unit_cost", "status", "flight_qty", "unit_mass_g")
     code = models.CharField("ID", max_length=30, unique=True)
     item = models.CharField("Item", max_length=200)
     subsystem = models.ForeignKey(Subsystem, PROTECT, verbose_name="Subsystem")
@@ -182,6 +185,7 @@ class Part(TrackedModel):
 
 class Interface(TrackedModel):
     KIND, CODE_FIELD = "interface", "code"
+    SIGNIFICANT_FIELDS = ("from_subsystem", "to_subsystem", "type", "description", "connector", "status")
     code = models.CharField("ID", max_length=30, unique=True)
     from_subsystem = models.ForeignKey(Subsystem, PROTECT, related_name="interfaces_from", verbose_name="From")
     to_subsystem = models.ForeignKey(Subsystem, PROTECT, related_name="interfaces_to", verbose_name="To")
@@ -203,6 +207,7 @@ class Interface(TrackedModel):
 
 class Risk(TrackedModel):
     KIND, CODE_FIELD = "risk", "code"
+    SIGNIFICANT_FIELDS = ("likelihood", "consequence", "status", "mitigation")
     code = models.CharField("ID", max_length=30, unique=True)
     description = models.TextField("Risk")
     subsystem = models.ForeignKey(Subsystem, PROTECT, verbose_name="Subsystem")

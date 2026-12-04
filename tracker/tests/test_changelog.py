@@ -55,5 +55,5 @@ def test_full_clean_runs(seeded):
 
 
 def test_seed_is_logged_as_import(seeded):
-    e = ChangeEntry.objects.filter(ref="part:P-07").first()
+    e = ChangeEntry.objects.filter(ref="part:P-07", action="create").first()
     assert (e.action, e.operator, e.reason) == ("create", "import", "Seed from Sheet revision 12")

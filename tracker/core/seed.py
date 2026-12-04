@@ -17,6 +17,8 @@ _DOMAIN_MODELS = [
 
 
 def _clear_all():
+    m.Link.objects.all().delete()
+    m.ReviewFlag.objects.all().delete()
     for model in _DOMAIN_MODELS:
         model.all_objects.all().delete()
 
@@ -102,6 +104,20 @@ def _load(data):
                 cost=t["cost"], purpose=t["purpose"], notes=t["notes"])
     for r in data["resources"]:
         _create(m.Resource, title=r["title"], url=r["url"], use_for=r["use_for"], type=r["type"])
+    from .links import add_link
+
+    for link in data.get("links", []):
+        add_link(link["kind"], _code_to_ref(link["source"]), _code_to_ref(link["target"]))
+
+
+def _code_to_ref(code):
+    """The capture names link ends by bare ID (P-07, IF-01, R-05, EPS-1)."""
+    if ":" in code:
+        return code
+    for prefix, kind in (("P-", "part"), ("IF-", "interface"), ("R-", "risk")):
+        if code.startswith(prefix):
+            return f"{kind}:{code}"
+    return f"requirement:{code}"
 
 
 def _create(model, **fields):
